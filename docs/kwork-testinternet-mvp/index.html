@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TestInternet.ru — Интерактивный мини-MVP (WHOIS, Админка, SEO 29k URL)</title>
+  <style>
+    :root {
+      --bg: #0c1018;
+      --surface: #141a26;
+      --surface-2: #1c2434;
+      --border: #2a3449;
+      --text: #eef2f8;
+      --muted: #95a3bc;
+      --accent: #3b82f6;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 22px 16px 60px;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
+    }
+    .header h1 { font-size: 20px; font-weight: 700; }
+    .badge {
+      font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab {
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      padding: 9px 15px; border-radius: 10px; font-size: 13.5px; font-weight: 600; cursor: pointer;
+    }
+    .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px; margin-bottom: 16px;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    input[type="text"], select {
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 9px; padding: 10px 12px; font-size: 14px;
+    }
+    input[type="text"] { flex: 1; min-width: 240px; }
+    .btn {
+      background: var(--accent); color: #fff; border: none; border-radius: 9px;
+      padding: 10px 15px; font-size: 13.5px; font-weight: 600; cursor: pointer;
+    }
+    .btn.secondary { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+    .btn.green { background: var(--green); color: #052016; }
+    .btn:hover { filter: brightness(1.08); }
+    .note {
+      font-size: 13px; color: var(--muted); margin-top: 10px;
+      padding: 10px 12px; border-radius: 9px; background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .note strong { color: var(--text); }
+    .pill {
+      display: inline-block; font-size: 11.5px; font-weight: 600; padding: 3px 8px;
+      border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border); color: #cbd5e1;
+    }
+    .pill.ok { color: var(--green); border-color: rgba(16,185,129,0.4); background: rgba(16,185,129,0.1); }
+    .pill.warn { color: var(--amber); border-color: rgba(245,158,11,0.4); background: rgba(245,158,11,0.1); }
+    .pill.err { color: var(--red); border-color: rgba(239,68,68,0.4); background: rgba(239,68,68,0.1); }
+    .grid-2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+    .block {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px; margin-bottom: 12px;
+    }
+    .block-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px;
+    }
+    .block-num {
+      font-size: 12px; font-weight: 700; color: #93c5fd; background: rgba(59,130,246,0.16);
+      padding: 2px 8px; border-radius: 6px; margin-right: 8px;
+    }
+    .kv-list { display: grid; gap: 6px; }
+    .kv {
+      display: flex; justify-content: space-between; gap: 10px; font-size: 13px;
+      padding: 6px 8px; background: rgba(12,16,24,0.55); border-radius: 7px;
+    }
+    .kv span:first-child { color: var(--muted); }
+    .kv span:last-child { font-weight: 600; text-align: right; }
+    .lazy-btn {
+      margin-top: 8px; background: transparent; color: #93c5fd; border: 1px dashed #3b82f6;
+      border-radius: 8px; padding: 7px 11px; font-size: 12.5px; cursor: pointer;
+    }
+    .lazy-box {
+      margin-top: 8px; padding: 10px; background: #090d14; border: 1px solid var(--border);
+      border-radius: 8px; font-family: Consolas, monospace; font-size: 12px; color: #cbd5e1; white-space: pre-wrap;
+    }
+    pre.json {
+      background: #090d14; border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px; font-size: 11.8px; color: #93c5fd; overflow-x: auto; max-height: 360px;
+      font-family: Consolas, monospace;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 9px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 11.5px; text-transform: uppercase; background: var(--surface-2); }
+    .faq-item {
+      border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px;
+      margin-bottom: 8px; background: var(--surface-2);
+    }
+    .faq-q { cursor: pointer; font-weight: 600; font-size: 13.5px; display: flex; justify-content: space-between; }
+    .faq-a { margin-top: 8px; font-size: 13px; color: var(--muted); }
+    .small { font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div>
+        <h1>TestInternet.ru - Технический мини-MVP архитектуры (PHP 8.x)</h1>
+        <div class="small">Демонстрация ключевых требований ТЗ: 2 режима WHOIS, перемешивание + Spintax + JSON-LD, Lazy-Load, Админка, 29 000 URL</div>
+      </div>
+      <div class="badge">Проработано по ТЗ § 1-23</div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="whois">1. WHOIS: Полный / Облегченный + Spintax + JSON-LD</button>
+      <button class="tab" data-tab="admin">2. Админ-панель (очередь, расписание полей, стоп-слова)</button>
+      <button class="tab" data-tab="seo">3. Контроль 29 000 URL, Sitemap и Безопасность</button>
+    </div>
+
+    <!-- TAB 1: WHOIS -->
+    <div class="panel active" id="tab-whois">
+      <div class="card">
+        <div class="row">
+          <input id="domainInput" type="text" value="ya.ru/search/?text=пример" placeholder="Введите домен, URL или IP (например: ya.ru, ozon.ru, example-unknown.org)" />
+          <button class="btn" id="runWhoisBtn">Проверить WHOIS</button>
+          <button class="btn secondary" id="reloadWhoisBtn">Перезагрузить (Spintax + Shuffle)</button>
+        </div>
+        <div class="note" id="routeInfo"></div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <div class="card">
+            <div class="row" style="justify-content:space-between; margin-bottom:10px;">
+              <div>
+                <h2 id="reportH1" style="font-size:20px;"></h2>
+                <div class="small" id="reportDate"></div>
+              </div>
+              <div id="reportModePill"></div>
+            </div>
+            <div class="note" id="spintaxDesc" style="margin-bottom:14px;"></div>
+            <div id="blocksContainer"></div>
+            <h3 style="font-size:15px; margin:16px 0 8px;">FAQ: 3 случайных вопроса (ответы подгружаются только по клику - § 6.1, 6.8)</h3>
+            <div id="faqContainer"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h3 style="font-size:15px; margin-bottom:8px;">Синхронный JSON-LD Schema.org (§ 3.2, 3.5)</h3>
+            <div class="small" style="margin-bottom:10px;">Пересчитывается под текущий порядок блоков (ItemList.position) и выбранный вариант Spintax. Скрытые ответы FAQ и RDAP не попадают в начальный код.</div>
+            <pre class="json" id="schemaOut"></pre>
+          </div>
+          <div class="card">
+            <h3 style="font-size:15px; margin-bottom:8px;">Навигация по видимым блокам</h3>
+            <div id="navOut" class="kv-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: ADMIN -->
+    <div class="panel" id="tab-admin">
+      <div class="card">
+        <div class="row" style="justify-content:space-between; margin-bottom:12px;">
+          <div>
+            <h2 style="font-size:18px;">Закрытая админ-панель WHOIS (§ 19.1)</h2>
+            <div class="small">Управление утвержденной базой (900 + 500 доменов), квотами Keys.so / Majestic / DeepSeek и индивидуальным расписанием полей</div>
+          </div>
+          <div class="row">
+            <button class="btn" id="runQueueBtn">Обновить выбранные (в очередь)</button>
+            <button class="btn secondary" id="addDomainBtn">+ Добавить домен</button>
+          </div>
+        </div>
+        <div class="note" id="queueStatus" style="margin-bottom:14px;">Очередь свободна. При сбое API сохраняются последние достоверные данные и их дата (§ 6.8).</div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th><input type="checkbox" id="selectAll" checked /></th>
+                <th>Домен (URL)</th>
+                <th>Статус сбора</th>
+                <th>Последнее обновление</th>
+                <th>Расписание полей (стандарт / персонально)</th>
+              </tr>
+            </thead>
+            <tbody id="adminTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:15px; margin-bottom:8px;">Фильтр стоп-слов DeepSeek (§ 12)</h3>
+        <div class="small" style="margin-bottom:8px;">Проверка выполняется кодом до публикации описания. При совпадении текст блокируется на модерацию.</div>
+        <div class="row">
+          <input id="stopWordsInput" type="text" value="казино, ставки 18+, порно, зеркало бк, микрозайм без отказа" />
+          <button class="btn green" id="saveStopsBtn">Сохранить конфиг стоп-слов</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: SEO & 29K URL -->
+    <div class="panel" id="tab-seo">
+      <div class="card">
+        <h2 style="font-size:18px; margin-bottom:6px;">Обработка ~29 000 старых URL по Excel и две карты сайта (§ 10, 13-16, 20)</h2>
+        <div class="small" style="margin-bottom:12px;">Проверка маршрутизации, защиты служебных PHP-файлов и разделения основной и временной карт сайта</div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Старый URL</th>
+                <th>Решение Excel</th>
+                <th>HTTP-код</th>
+                <th>Цель / Действие сервера</th>
+                <th>В какую карту идет</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>/internetspeed.php</code></td><td>Сохранить</td><td><span class="pill ok">200 OK</span></td><td>OpenSpeedTest (обновленный движок)</td><td><code>sitemap.xml</code></td></tr>
+              <tr><td><code>/whois.php?ip=ya.ru</code></td><td>Утвержденный домен</td><td><span class="pill warn">301</span></td><td>Редирект на <code>/ya.ru</code> (без WWW)</td><td><code>sitemap-recrawl.xml</code></td></tr>
+              <tr><td><code>/domain_checker.php</code></td><td>Старый дубль</td><td><span class="pill warn">301</span></td><td>Редирект на <code>/proverit-domen.php</code></td><td><code>sitemap-recrawl.xml</code></td></tr>
+              <tr><td><code>/whois.php?ip=spam-18.xyz</code></td><td>Удалить мусор</td><td><span class="pill err">410 Gone</span></td><td>Адаптивная 404/410, не редиректить на /</td><td><code>sitemap-recrawl.xml</code></td></tr>
+              <tr><td><code>/cc.php</code>, <code>/ph.php</code></td><td>Отладка / phpinfo</td><td><span class="pill err">410 Gone</span></td><td>Удалены, не переносить (§ 13)</td><td><code>sitemap-recrawl.xml</code></td></tr>
+              <tr><td><code>/ser/db.php</code>, <code>/p.php</code></td><td>Закрыть доступ</td><td><span class="pill err">403 / 404</span></td><td>Вынесены за webroot + запрет Nginx (§ 14)</td><td>Исключены везде</td></tr>
+              <tr><td><code>/out/tg-ya</code></td><td>Внешний переход</td><td><span class="pill">302 + noindex</span></td><td>Только по клику, <code>X-Robots-Tag: noindex</code></td><td>Исключены везде</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">
+          <strong>Защита и лимиты (§ 17, 19):</strong> Rate limiting по IP (15 req/min для WHOIS, строгие квоты на GroupBuySEO Keys.so/Majestic и DeepSeek), ответ <code>HTTP 429 + Retry-After</code>, блокировка локальных/приватных IP (SSRF-фильтр после DNS-резолва и на каждом редиректе).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const approvedDB = {
+      "ya.ru": {
+        created: "15.12.2026",
+        updated: "20.12.2026",
+        isoDate: "2026-12-20",
+        spintax: [
+          "ya.ru - крупный российский поисковый портал с собственной инфраструктурой DNS, высокой видимостью в органике и подтвержденными мобильными приложениями.",
+          "Поисковый сервис ya.ru работает на собственной сети AS13238, стабильно отвечает по HTTPS и входит в верхний эшелон рейтинга Tranco."
+        ],
+        blocks: [
+          {
+            id: "reg", title: "Регистрация", fullOnly: false,
+            rows: [
+              ["Домен", "ya.ru"],
+              ["Регистратор", "RU-CENTER-RU (ТЦИ)"],
+              ["Дата регистрации", "12.07.1999"],
+              ["Статус", "REGISTERED, DELEGATED, VERIFIED"]
+            ],
+            lazyLabel: "Показать исходный ответ RDAP / WHOIS (lazy-load)",
+            lazyData: "domain: YA.RU\nnserver: ns1.yandex.ru.\nnserver: ns2.yandex.ru.\nregistrar: RU-CENTER-RU\ncreated: 1999-07-12T13:15:00Z"
+          },
+          {
+            id: "ip", title: "IP и инфраструктура", fullOnly: false,
+            rows: [
+              ["IPv4", "77.88.55.242"],
+              ["Оператор сети / ASN", "YANDEX LLC (AS13238)"],
+              ["Локация IP (прибл.)", "Россия, Москва (OpenStreetMap)"],
+              ["NS-серверы", "ns1.yandex.ru, ns2.yandex.ru"]
+            ],
+            lazyLabel: "Загрузить полную таблицу DNS-записей (A, AAAA, MX, TXT)",
+            lazyData: "A     ya.ru   77.88.55.242   TTL 300\nAAAA  ya.ru   2a02:6b8::2:242 TTL 300\nMX    ya.ru   mx.yandex.ru   TTL 600\nTXT   ya.ru   v=spf1 redirect=_spf.yandex.ru"
+          },
+          {
+            id: "tech", title: "Техническое состояние", fullOnly: false,
+            rows: [
+              ["HTTP статус", "200 OK"],
+              ["HTTPS / TLS", "TLS 1.3 (GlobalSign)"],
+              ["TTFB (Москва)", "42 мс"]
+            ],
+            lazyLabel: "Показать цепочку редиректов и HTTP-заголовки",
+            lazyData: "http://ya.ru -> 301 -> https://ya.ru/ (200 OK)\nstrict-transport-security: max-age=31536000\ncontent-security-policy: active"
+          },
+          {
+            id: "seo", title: "Ссылочный профиль (Keys.so + Majestic)", fullOnly: true,
+            rows: [
+              ["Trust Flow / Citation Flow", "74 / 68 (TF/CF: 1.09)"],
+              ["Ключи в топ-10 (Яндекс Москва)", "1 420 500"],
+              ["Ссылающиеся домены (Majestic)", "189 400"]
+            ]
+          },
+          {
+            id: "pop", title: "Популярность и репутация", fullOnly: true,
+            rows: [
+              ["Tranco Rank", "#62 (динамика за 90 дн.)"],
+              ["Internet Archive", "Первый снимок: 2000-10-18"],
+              ["РКН / Spamhaus DBL", "Ограничений не обнаружено"]
+            ]
+          },
+          {
+            id: "social", title: "Соцсети, карты и приложения", fullOnly: true,
+            rows: [
+              ["Telegram (переход /out/)", "@yandex (внутренний редирект /out/tg-ya)"],
+              ["VK (переход /out/)", "vk.com/yandex (/out/vk-ya)"],
+              ["Запрещенная соцсеть*", "@yandex_official (без ссылки, со сноской)"]
+            ]
+          }
+        ]
+      },
+      "ozon.ru": {
+        created: "16.12.2026",
+        updated: "20.12.2026",
+        isoDate: "2026-12-20",
+        spintax: [
+          "ozon.ru - один из крупнейших маркетплейсов России с распределенной инфраструктурой и миллионами органических запросов.",
+          "Платформа электронной коммерции ozon.ru обслуживается собственной сетью, использует защиту от DDoS и представлена в Google Play, App Store и RuStore."
+        ],
+        blocks: [
+          {
+            id: "reg", title: "Регистрация", fullOnly: false,
+            rows: [["Домен", "ozon.ru"], ["Регистратор", "RU-CENTER-RU"], ["Дата регистрации", "07.04.1998"]],
+            lazyLabel: "Показать исходный ответ RDAP / WHOIS (lazy-load)",
+            lazyData: "domain: OZON.RU\nregistrar: RU-CENTER-RU\ncreated: 1998-04-07T00:00:00Z"
+          },
+          {
+            id: "ip", title: "IP и инфраструктура", fullOnly: false,
+            rows: [["IPv4", "185.73.192.1"], ["ASN", "OZON-AS (AS200976)"], ["Локация IP", "Россия, Москва"]],
+            lazyLabel: "Загрузить полную таблицу DNS-записей",
+            lazyData: "A   ozon.ru   185.73.192.1   TTL 300\nNS  ozon.ru   ns1.ozon.ru    TTL 3600"
+          },
+          {
+            id: "seo", title: "Ссылочный профиль (Keys.so + Majestic)", fullOnly: true,
+            rows: [["Trust Flow / Citation Flow", "65 / 61"], ["Ключи в топ-10", "3 840 000"], ["Ссылающиеся домены", "94 200"]]
+          }
+        ]
+      }
+    };
+
+    const faqBank = [
+      { q: "Почему порядок блоков и формулировки меняются при обновлении страницы?", a: "Согласно § 3.2-3.3 ТЗ блоки и строки перемешиваются со сквозной нумерацией, а факты и дата обновления остаются неизменными." },
+      { q: "Как формируется облегченный WHOIS-отчет для доменов вне базы?", a: "Он выполняется на /whois.php по POST/AJAX только техническими методами (RDAP, DNS, HTTP) без создания индексируемого URL и без вызова платных API." },
+      { q: "Точна ли геолокация IP на карте OpenStreetMap?", a: "Геолокация IP является приблизительной и показывает регион узла провайдера, а не точный физический адрес." },
+      { q: "Обновляются ли платные API при обычном открытии страницы?", a: "Нет. Публичные страницы читают сохраненный снимок из БД, а массовое и точечное обновление запускается только через очередь в админ-панели." },
+      { q: "Почему некоторые поля или блоки отсутствуют в отчете?", a: "По правилу § 6.3 неподтвержденные поля и пустые блоки полностью скрываются и не заменяются нулями или заглушками." }
+    ];
+
+    let spinIdx = 0;
+
+    function normalizeDomain(raw) {
+      let s = (raw || "").trim().toLowerCase();
+      s = s.replace(/^https?:\/\//, "").replace(/^www\./, "");
+      s = s.split("/")[0].split("?")[0].split("#")[0];
+      return s || "ya.ru";
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function renderWhois() {
+      const domain = normalizeDomain(document.getElementById("domainInput").value);
+      const inBase = Boolean(approvedDB[domain]);
+      spinIdx++;
+
+      const routeInfo = document.getElementById("routeInfo");
+      if (inBase) {
+        routeInfo.innerHTML = `<strong>Нормализация:</strong> <code>${domain}</code> найден в утвержденной базе (900+500) -> постоянный канонический URL <code>https://testinternet.ru/${domain}</code> (<strong>200 OK, индексируется</strong>).`;
+      } else {
+        routeInfo.innerHTML = `<strong>Нормализация:</strong> <code>${domain}</code> отсутствует в базе -> <strong>Облегченный отчет</strong> на <code>/whois.php</code> (POST/AJAX, отдельный URL не создается, Keys.so / Majestic / DeepSeek не вызываются).`;
+      }
+
+      document.getElementById("reportH1").textContent = domain;
+      document.getElementById("reportDate").textContent = inBase
+        ? `Обновлено: ${approvedDB[domain].updated} (перезагрузка и spintax не меняют дату - § 3.1)`
+        : `Техническая проверка в реальном времени (без сохранения в индекс)`;
+      document.getElementById("reportModePill").innerHTML = inBase
+        ? `<span class="pill ok">Полный отчет (БД)</span>`
+        : `<span class="pill warn">Облегченный (/whois.php)</span>`;
+
+      const descEl = document.getElementById("spintaxDesc");
+      if (inBase) {
+        const variants = approvedDB[domain].spintax;
+        const chosen = variants[spinIdx % variants.length];
+        descEl.style.display = "block";
+        descEl.innerHTML = `<strong>Редакционное описание DeepSeek (Spintax #${(spinIdx % variants.length) + 1}):</strong> ${chosen}`;
+      } else {
+        descEl.style.display = "none";
+      }
+
+      const rawBlocks = inBase
+        ? approvedDB[domain].blocks
+        : [
+            {
+              id: "reg", title: "Регистрация (RDAP / код)",
+              rows: [["Домен", domain], ["Регистратор", "RDAP live lookup"], ["Статус", "Активен (техническая проверка)"]],
+              lazyLabel: "Показать исходный ответ RDAP (lazy-load)",
+              lazyData: `domain: ${domain.toUpperCase()}\nstatus: active\nsource: direct RDAP (no paid API)`
+            },
+            {
+              id: "ip", title: "IP и инфраструктура (код)",
+              rows: [["IPv4", "93.184.216.34"], ["ASN", "Technical DNS/ASN lookup"], ["Геолокация", "Приблизительная (ipwho.is)"]],
+              lazyLabel: "Загрузить полную таблицу DNS (lazy-load)",
+              lazyData: `A   ${domain}   93.184.216.34   TTL 300`
+            },
+            {
+              id: "tech", title: "Техническое состояние (код)",
+              rows: [["HTTP код", "200 OK"], ["HTTPS", "TLS 1.3"], ["TTFB", "118 мс"]]
+            }
+          ];
+
+      const shuffledBlocks = shuffle(rawBlocks);
+      const container = document.getElementById("blocksContainer");
+      const navOut = document.getElementById("navOut");
+      container.innerHTML = "";
+      navOut.innerHTML = "";
+
+      const schemaItems = [];
+
+      shuffledBlocks.forEach((b, idx) => {
+        const num = String(idx + 1).padStart(2, "0");
+        const shuffledRows = shuffle(b.rows);
+        schemaItems.push({ "@type": "ListItem", "position": idx + 1, "name": `${num}. ${b.title}` });
+
+        const navRow = document.createElement("div");
+        navRow.className = "kv";
+        navRow.innerHTML = `<span>#${num}</span><span>${b.title}</span>`;
+        navOut.appendChild(navRow);
+
+        const div = document.createElement("div");
+        div.className = "block";
+        div.innerHTML = `
+          <div class="block-head">
+            <div><span class="block-num">${num}</span><strong>${b.title}</strong></div>
+            <span class="small">${b.fullOnly ? "БД + API" : "Код / RDAP"}</span>
+          </div>
+          <div class="kv-list">
+            ${shuffledRows.map(r => `<div class="kv"><span>${r[0]}</span><span>${r[1]}</span></div>`).join("")}
+          </div>
+        `;
+
+        if (b.lazyLabel) {
+          const btn = document.createElement("button");
+          btn.className = "lazy-btn";
+          btn.textContent = b.lazyLabel;
+          btn.addEventListener("click", () => {
+            if (div.querySelector(".lazy-box")) return;
+            const box = document.createElement("div");
+            box.className = "lazy-box";
+            box.textContent = b.lazyData;
+            div.appendChild(box);
+            btn.textContent = "Загружено по клику (кеш)";
+          });
+          div.appendChild(btn);
+        }
+        container.appendChild(div);
+      });
+
+      // FAQ 3 random
+      const faqEl = document.getElementById("faqContainer");
+      faqEl.innerHTML = "";
+      const pickedFaq = shuffle(faqBank).slice(0, 3);
+      pickedFaq.forEach(item => {
+        const wrap = document.createElement("div");
+        wrap.className = "faq-item";
+        wrap.innerHTML = `<div class="faq-q"><span>${item.q}</span><span>+</span></div>`;
+        wrap.querySelector(".faq-q").addEventListener("click", () => {
+          if (wrap.querySelector(".faq-a")) return;
+          const a = document.createElement("div");
+          a.className = "faq-a";
+          a.textContent = item.a;
+          wrap.appendChild(a);
+        });
+        faqEl.appendChild(wrap);
+      });
+
+      const schemaObj = {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": `WHOIS отчет ${domain}`,
+        "url": inBase ? `https://testinternet.ru/${domain}` : "https://testinternet.ru/whois.php",
+        "dateModified": inBase ? approvedDB[domain].isoDate : undefined,
+        "mainEntity": {
+          "@type": "ItemList",
+          "itemListElement": schemaItems
+        }
+      };
+      document.getElementById("schemaOut").textContent = JSON.stringify(schemaObj, null, 2);
+    }
+
+    // Admin mock
+    const adminRows = [
+      { domain: "ya.ru", status: "Успешно", pill: "ok", updated: "20.12.2026 04:10", sched: "Стандарт (Описание: 365д, Скрин: 30д, RDAP: 7д)" },
+      { domain: "ozon.ru", status: "Успешно", pill: "ok", updated: "20.12.2026 04:12", sched: "Персонально (Keys.so: 14д, Скрин: 15д)" },
+      { domain: "wildberries.ru", status: "Ошибка API (сохранен прошлый снимок)", pill: "err", updated: "12.12.2026 19:40", sched: "Стандарт (повтор в очереди #4)" },
+      { domain: "avito.ru", status: "В очереди", pill: "warn", updated: "18.12.2026 11:20", sched: "Стандарт" }
+    ];
+
+    function renderAdmin() {
+      const tb = document.getElementById("adminTable");
+      tb.innerHTML = adminRows.map((r, i) => `
+        <tr>
+          <td><input type="checkbox" class="row-chk" data-i="${i}" checked /></td>
+          <td><strong>/${r.domain}</strong></td>
+          <td><span class="pill ${r.pill}">${r.status}</span></td>
+          <td>${r.updated}</td>
+          <td class="small">${r.sched}</td>
+        </tr>
+      `).join("");
+    }
+
+    document.getElementById("runQueueBtn").addEventListener("click", () => {
+      const cnt = document.querySelectorAll(".row-chk:checked").length;
+      document.getElementById("queueStatus").innerHTML = `<strong>Подтверждено:</strong> в очередь поставлено ${cnt} доменов с соблюдением квот GroupBuySEO и DeepSeek. При сбое прошлые данные не перезаписываются.`;
+    });
+    document.getElementById("addDomainBtn").addEventListener("click", () => {
+      const d = prompt("Введите домен для добавления в утвержденную базу (пройдет проверку 18+/спам):", "habr.com");
+      if (!d) return;
+      adminRows.unshift({ domain: normalizeDomain(d), status: "В очереди (новый)", pill: "warn", updated: "-", sched: "Стандарт" });
+      renderAdmin();
+    });
+    document.getElementById("saveStopsBtn").addEventListener("click", () => {
+      alert("Список стоп-слов сохранен в серверный конфиг (применяется до публикации описаний DeepSeek).");
+    });
+
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    document.getElementById("runWhoisBtn").addEventListener("click", renderWhois);
+    document.getElementById("reloadWhoisBtn").addEventListener("click", renderWhois);
+    renderWhois();
+    renderAdmin();
+  </script>
+</body>
+</html>
