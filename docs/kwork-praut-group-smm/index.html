@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ПРАУТ ГРУП — Контент-хаб и демо-план SMM + AI-видео на 1 месяц</title>
+  <style>
+    :root {
+      --bg: #0e1015;
+      --surface: #161a23;
+      --surface-2: #1f2533;
+      --border: #2c3447;
+      --text: #f1f4f9;
+      --muted: #98a4bc;
+      --accent: #f97316;
+      --accent-2: #14b8a6;
+      --purple: #8b5cf6;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: radial-gradient(circle at 12% 0%, rgba(249,115,22,0.12), transparent 40%),
+                  radial-gradient(circle at 88% 8%, rgba(20,184,166,0.10), transparent 36%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 26px 16px 64px;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 24px;
+    }
+    .top h1 { font-size: 21px; font-weight: 700; letter-spacing: -0.01em; }
+    .badge {
+      font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 999px;
+      background: rgba(249,115,22,0.14); color: #fdba74; border: 1px solid rgba(249,115,22,0.35);
+    }
+    .hero {
+      display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; margin-bottom: 22px;
+    }
+    @media (max-width: 840px) { .hero { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; margin-bottom: 16px;
+    }
+    .hero h2 { font-size: 24px; line-height: 1.25; margin-bottom: 10px; }
+    .hero p { color: var(--muted); font-size: 14.5px; }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px; }
+    @media (max-width: 560px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+    .kpi {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 11px;
+    }
+    .kpi .v { font-size: 19px; font-weight: 700; }
+    .kpi .l { font-size: 11.5px; color: var(--muted); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab {
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      padding: 9px 15px; border-radius: 10px; font-size: 13.5px; font-weight: 600; cursor: pointer;
+    }
+    .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .rubrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+    @media (max-width: 720px) { .rubrics { grid-template-columns: 1fr; } }
+    .rubric {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 11px; padding: 14px;
+    }
+    .rubric .tag { font-size: 11px; font-weight: 700; color: var(--accent-2); text-transform: uppercase; letter-spacing: 0.05em; }
+    .rubric h4 { font-size: 15px; margin: 4px 0 6px; }
+    .rubric p { font-size: 13px; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; font-size: 13.2px; }
+    th, td { text-align: left; padding: 10px 9px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-size: 11.5px; text-transform: uppercase; background: var(--surface-2); }
+    .pill {
+      display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 6px;
+      background: var(--surface-2); border: 1px solid var(--border); color: #cbd5e1; white-space: nowrap;
+    }
+    .pill.vid { color: #c4b5fd; border-color: rgba(139,92,246,0.4); background: rgba(139,92,246,0.12); }
+    .pill.site { color: #5eead4; border-color: rgba(20,184,166,0.4); background: rgba(20,184,166,0.12); }
+    .pill.post { color: #fdba74; border-color: rgba(249,115,22,0.4); background: rgba(249,115,22,0.12); }
+    .platform-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pbtn {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+      padding: 7px 13px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .pbtn.active { background: var(--accent-2); border-color: var(--accent-2); color: #05201c; }
+    .sample-box {
+      background: #0b0d12; border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px; font-size: 14px; white-space: pre-wrap; color: #e5ebf5;
+    }
+    .video-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 820px) { .video-grid { grid-template-columns: 1fr; } }
+    .vcard {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 15px;
+    }
+    .vcard h4 { font-size: 15px; margin-bottom: 6px; }
+    .vcard p { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+    .timeline { font-size: 12.2px; color: #cbd5e1; background: #0d1017; padding: 10px; border-radius: 8px; border: 1px solid var(--border); }
+    .timeline div { margin-bottom: 5px; }
+    .timeline strong { color: #fdba74; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>ПРАУТ ГРУП - Демо контент-системы на 1 месяц</h1>
+        <div style="font-size:13px; color:var(--muted);">Живой B2B-копирайтинг (без ИИ-воды) + AI-видеопродакшен + кейсы для сайта</div>
+      </div>
+      <div class="badge">Демо-пакет под задачи ПРАУТ ГРУП</div>
+    </div>
+
+    <div class="hero">
+      <div class="card" style="margin-bottom:0;">
+        <h2>Превращаем сырые фото, видео и факты с площадок в живые истории, которые продают B2B-клиентам</h2>
+        <p>
+          У event-агентств обычно две крайности: либо сухие отчеты «провели конференцию для компании Х», либо
+          шаблонные тексты из нейросети со словами «незабываемая атмосфера и синергия». Ниже - пример того, как
+          выстраиваю живой, фактурный контент из реальных деталей ваших проектов.
+        </p>
+        <div class="kpis">
+          <div class="kpi"><div class="v">12</div><div class="l">Постов в мес.</div></div>
+          <div class="kpi"><div class="v">3-4</div><div class="l">Коротких видео</div></div>
+          <div class="kpi"><div class="v">2</div><div class="l">Кейса на сайт</div></div>
+          <div class="kpi"><div class="v">100%</div><div class="l">Авторский текст</div></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:0;">
+        <h3 style="font-size:14px; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); margin-bottom:12px;">Как строится рабочий цикл в месяц</h3>
+        <div style="display:grid; gap:9px; font-size:13.2px;">
+          <div style="padding:9px 11px; background:var(--surface-2); border-radius:9px; border:1px solid var(--border);">
+            <strong>1. Бриф на 15 минут раз в 2 недели</strong><br><span style="color:var(--muted);">Забираю фото/видео с прошедших событий, 3-5 фактов и цифр от продюсеров.</span>
+          </div>
+          <div style="padding:9px 11px; background:var(--surface-2); border-radius:9px; border:1px solid var(--border);">
+            <strong>2. План, тексты, карточки и монтаж</strong><br><span style="color:var(--muted);">Пишу тексты руками, собираю карточки в Canva/Figma, монтирую Reels/Shorts с AI-переходами (Kling 3.0, Seedance 2.5, CapCut).</span>
+          </div>
+          <div style="padding:9px 11px; background:var(--surface-2); border-radius:9px; border:1px solid var(--border);">
+            <strong>3. Публикация + CMS + отчёт</strong><br><span style="color:var(--muted);">Сам выкладываю по графику в соцсети и на сайт, в конце месяца даю выжимку: что зашло лучше и что усиливаем.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="texts">1. Примеры живых текстов (адаптация под площадки)</button>
+      <button class="tab" data-tab="plan">2. Контент-план на месяц (12 постов + 3 видео + 2 кейса)</button>
+      <button class="tab" data-tab="video">3. Как собираю короткие видео с AI из фото и исходников</button>
+    </div>
+
+    <!-- TAB 1: LIVE TEXTS -->
+    <div class="panel active" id="tab-texts">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:12px;">
+          <div>
+            <h3 style="font-size:17px;">Один реальный инфоповод - три разные адаптации</h3>
+            <div style="font-size:13px; color:var(--muted);">Нажмите на площадку, чтобы увидеть, как меняется подача, длина и акцент под аудиторию</div>
+          </div>
+        </div>
+        <div class="platform-bar" id="platformBar">
+          <button class="pbtn active" data-p="tg">Telegram-канал (живой тон + закулисье)</button>
+          <button class="pbtn" data-p="vk">ВКонтакте / TenChat (кейс-карточка для HR и директоров)</button>
+          <button class="pbtn" data-p="site">Кейс / Новость для сайта (CMS + SEO-структура)</button>
+        </div>
+        <div class="sample-box" id="sampleText"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: CONTENT PLAN -->
+    <div class="panel" id="tab-plan">
+      <div class="card">
+        <div class="rubrics">
+          <div class="rubric">
+            <div class="tag">Рубрика 1 · Доверие</div>
+            <h4>Закулисье продакшена</h4>
+            <p>Ночной монтаж сцены, чек-листы продюсера, нестандартные форс-мажоры и как команда их разрулила до прихода гостей.</p>
+          </div>
+          <div class="rubric">
+            <div class="tag">Рубрика 2 · Продажи</div>
+            <h4>Кейсы в цифрах и деталях</h4>
+            <p>Не просто «было весело», а какая бизнес-задача стояла перед HR/маркетингом, механика вовлечения и реальный результат.</p>
+          </div>
+          <div class="rubric">
+            <div class="tag">Рубрика 3 · Охваты</div>
+            <h4>Атмосфера в динамике (AI + Reels)</h4>
+            <p>Короткие 15-25 сек ролики с энергией площадки, анимацией ключевых фото, титрами и трендовым темпоритмом.</p>
+          </div>
+          <div class="rubric">
+            <div class="tag">Рубрика 4 · Экспертиза</div>
+            <h4>Разборы для заказчиков</h4>
+            <p>На чём реально экономить в смете конференции, 5 ошибок в тайминге тимбилдинга, как выбрать площадку на 300+ человек.</p>
+          </div>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Неделя</th>
+                <th>Формат</th>
+                <th>Тема материала (пример для ПРАУТ ГРУП)</th>
+                <th>Площадки</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Неделя 1</td><td><span class="pill post">Пост + карточки</span></td><td>6 часов до открытия зала: как собирали сцену и звук на 400 гостей</td><td>TG, VK</td></tr>
+              <tr><td>Неделя 1</td><td><span class="pill vid">Видео 20 сек</span></td><td>Динамичный таймлапс монтажа + переход в полный зал (CapCut + Kling 3.0)</td><td>Reels, Shorts, VK Клипы</td></tr>
+              <tr><td>Неделя 1</td><td><span class="pill post">Экспертный пост</span></td><td>3 вещи в тайминге корпоратива, из-за которых гости устают уже к 20:00</td><td>TG, TenChat</td></tr>
+              <tr><td>Неделя 2</td><td><span class="pill site">Кейс на сайт</span></td><td>Разбор крупного тимбилдинга: задача, механика, фото, отзыв клиента</td><td>Сайт (CMS) + анонс TG</td></tr>
+              <tr><td>Неделя 2</td><td><span class="pill post">Карусель 6 слайдов</span></td><td>Чек-лист для HR: что проверить на площадке за 14 дней до конференции</td><td>VK, TG</td></tr>
+              <tr><td>Неделя 2</td><td><span class="pill vid">Видео 15 сек</span></td><td>«До / После» зала: пустой ангар превращается в бренд-пространство</td><td>Reels, Shorts, TG</td></tr>
+              <tr><td>Неделя 3</td><td><span class="pill post">Люди команды</span></td><td>Короткое интервью с техническим директором: самый сложный запрос года</td><td>TG, VK</td></tr>
+              <tr><td>Неделя 3</td><td><span class="pill post">Тренды 2026</span></td><td>Почему классические банкеты уходят: 4 формата корпоративов, которые реально заходят</td><td>TenChat, TG</td></tr>
+              <tr><td>Неделя 3</td><td><span class="pill vid">Видео 25 сек</span></td><td>Эмоции гостей в слоу-мо + AI-стилизация финального кадра под постер</td><td>Reels, VK Клипы</td></tr>
+              <tr><td>Неделя 4</td><td><span class="pill site">Новость на сайт</span></td><td>Итоги месяца / новый формат выездных фестивалей для компаний от 150 чел.</td><td>Сайт (CMS) + VK</td></tr>
+              <tr><td>Неделя 4</td><td><span class="pill post">Подборка деталей</span></td><td>Велком-зона, мерч и навигация: 5 мелочей, которые создают ощущение «дорого»</td><td>TG, VK</td></tr>
+              <tr><td>Неделя 4</td><td><span class="pill post">Опрос + аналитика</span></td><td>Интерактив для подписчиков + отчёт по охватам и вовлечённости за месяц</td><td>TG, VK</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: VIDEO PIPELINE -->
+    <div class="panel" id="tab-video">
+      <div class="card">
+        <h3 style="font-size:17px; margin-bottom:6px;">Как делаем 3-4 сильных видео в месяц даже из базовых фото и нарезок с телефона</h3>
+        <div style="font-size:13px; color:var(--muted); margin-bottom:14px;">Комбинируем реальные кадры с ваших мероприятий и аккуратное AI-усиление (без «пластиковой нейросетевой картинки»).</div>
+        <div class="video-grid">
+          <div class="vcard">
+            <h4>1. «Пустой зал -> Полный зал» (18 сек)</h4>
+            <p>Идеальный формат для конференций и корпоративов. Работает даже если есть всего 2 фото с одной точки.</p>
+            <div class="timeline">
+              <div><strong>0-3с:</strong> Хук-титр «За 7 часов до старта» + фото пустой площадки</div>
+              <div><strong>3-6с:</strong> Плавный AI-переход (Kling 3.0 Start-End) в застройку со светом</div>
+              <div><strong>6-15с:</strong> Быстрая ритмичная нарезка живых кадров гостей под бит</div>
+              <div><strong>15-18с:</strong> Цифра проекта + логотип ПРАУТ ГРУП</div>
+            </div>
+          </div>
+          <div class="vcard">
+            <h4>2. «Ожившие фото эмоций» (15 сек)</h4>
+            <p>Когда с проекта есть только фотоотчёт, но нет видеографа — делаем живой ролик без ощущения слайд-шоу.</p>
+            <div class="timeline">
+              <div><strong>Шаг 1:</strong> Отбор 5 самых живых портретов и общих планов</div>
+              <div><strong>Шаг 2:</strong> Мягкий параллакс и 2-3 сек I2V (Seedance 2.5 / Kling 3.0) без искажения лиц</div>
+              <div><strong>Шаг 3:</strong> Монтаж в CapCut, титры с фактами проекта, чистый звук</div>
+            </div>
+          </div>
+          <div class="vcard">
+            <h4>3. «Тизер концепции» (20 сек)</h4>
+            <p>Когда нужно показать идею фестиваля или нового формата тимбилдинга ещё до реализации.</p>
+            <div class="timeline">
+              <div><strong>Шаг 1:</strong> Сборка ключевых кадров концепции (FLUX 3 / GPT Image 2.5)</div>
+              <div><strong>Шаг 2:</strong> Анимация пролёта камеры (Veo 3.1 / Kling 3.0)</div>
+              <div><strong>Шаг 3:</strong> Динамичные плашки «Что внутри формата» + CTA на расчёт</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const samples = {
+      tg: `В 02:30 ночи зал выглядел как пустой бетонный ангар. В 09:00 сюда должны были зайти 380 человек на ежегодную конференцию.
+
+Самое нервное в корпоративных ивентах - не сама программа, а вот эти 6 часов между «привезли фермы и экраны» и «гости берут первый кофе на регистрации».
+
+В этот раз на площадке случился классический сюжет: за четыре часа до старта выяснилось, что у части спикеров обновились презентации с тяжёлым видео, а Wi-Fi в зоне регистрации проседал при подключении 50+ устройств.
+
+Что сделали:
+- пересобрали все ролики локально на медиасервер (никакого «зависло из облака» на сцене);
+- развернули отдельный резервный канал под бейджи и чек-ин;
+- вывели отдельного координатора на бэкстейдж, чтобы спикеры выходили в тайминг минута в минуту.
+
+В 08:55 играл велком-сет, кофе-станция работала без очередей, а гости даже не догадались, что ночью тут бегали 18 техников.
+
+В этом и есть работа event-агентства: спокойный зал снаружи всегда держится на железной подготовке внутри.
+
+Листайте фото - показали площадку в 03:00 и в 09:30.`,
+
+      vk: `Кейс: как провести бизнес-конференцию на 380 человек без накладок в тайминге и очередей на регистрации
+
+Задача клиента: собрать партнёров и руководителей филиалов на одной площадке, совместить деловую часть с живым нетворкингом и уложиться в жёсткое окно монтажа (6 часов ночью).
+
+Что сделали в ПРАУТ ГРУП:
+1. Разделили потоки на велком-зоне - среднее время получения бейджа составило 35 секунд.
+2. Перестраховали техническую часть: весь видеоконтент спикеров загнали на локальный медиасервер, настроили резервный канал связи.
+3. Сделали динамичный ритм программы: короткие блоки по 40 минут + тематические кофе-паузы, чтобы зал держал фокус до финала.
+
+Результат: 94% участников остались до вечернего блока, а клиент уже забронировал даты на осенний форум.
+
+Планируете конференцию или корпоративный проект? Напишите в сообщения сообщества - подготовим 2-3 варианта концепции и предварительную смету.`,
+
+      site: `ЗАГОЛОВОК (H1): Деловая конференция на 380 участников: ночной монтаж за 6 часов и технический продакшен под ключ
+
+МЕТА-ОПИСАНИЕ: Как команда ПРАУТ ГРУП организовала корпоративную конференцию на 380 гостей с ночной застройкой, бесшовной регистрацией и полным техническим сопровождением.
+
+1. Задача и ограничения
+Клиенту требовалось провести ежегодную партнёрскую конференцию в сжатые сроки доступа на площадку: заезд техники начинался в 02:30, а открытие регистрации было назначено на 09:00.
+
+2. Решение команды ПРАУТ ГРУП
+- Технический продакшен: монтаж светодиодного экрана, сценического света и звука по поминутному графику (18 специалистов на смене).
+- Логистика гостей: 4 стойки быстрой регистрации, навигация в фирменном стиле, разведённые потоки на кофе-брейках.
+- Страховка рисков: локальный бэкап всех презентаций и видео, резервный интернет-канал.
+
+3. Итоги проекта
+- 380 гостей, 12 спикеров, 0 сбоев по таймингу и технике.
+- Высокая вовлечённость до закрытия программы и переход клиента на годовое планирование мероприятий.`
+    };
+
+    const sampleEl = document.getElementById("sampleText");
+    function setPlatform(p) {
+      sampleEl.textContent = samples[p];
+      document.querySelectorAll(".pbtn").forEach(b => b.classList.toggle("active", b.dataset.p === p));
+    }
+    document.getElementById("platformBar").addEventListener("click", e => {
+      const btn = e.target.closest(".pbtn");
+      if (btn) setPlatform(btn.dataset.p);
+    });
+    setPlatform("tg");
+
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
