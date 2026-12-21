@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Российско-Китайский Центр · Санкт-Петербург | Двуязычный сайт + CMS Демо</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #121722;
+      --surface-2: #192030;
+      --light: #f6f7fa;
+      --border: rgba(255, 255, 255, 0.10);
+      --border-light: rgba(15, 23, 42, 0.10);
+      --text: #f3f5f9;
+      --muted: #9aa6be;
+      --ink: #121826;
+      --ink-muted: #5a657d;
+      --gold: #d4af37;
+      --red: #c83e37;
+      --emerald: #10b981;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    /* Nav */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 14, 20, 0.86); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; height: 70px;
+    }
+    .logo { display: flex; align-items: center; gap: 11px; text-decoration: none; color: #fff; }
+    .crest {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--red), #8f1d18);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      display: grid; place-items: center; font-weight: 800; color: #fce8a6; font-size: 15px;
+    }
+    .logo-title { font-weight: 700; font-size: 14.5px; line-height: 1.2; }
+    .logo-sub { font-size: 11.5px; color: var(--muted); }
+    .nav-links { display: flex; gap: 20px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 13.5px; font-weight: 500; transition: 0.15s; }
+    .nav-links a:hover { color: #fff; }
+    @media (max-width: 860px) { .nav-links { display: none; } }
+    .nav-actions { display: flex; gap: 8px; align-items: center; }
+    .lang-switch {
+      display: inline-flex; background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 999px; padding: 3px;
+    }
+    .lang-switch button {
+      border: none; background: transparent; color: var(--muted); font-weight: 700;
+      font-size: 12px; padding: 5px 11px; border-radius: 999px; cursor: pointer;
+    }
+    .lang-switch button.active { background: var(--gold); color: #121212; }
+    .cms-btn {
+      background: rgba(200, 62, 55, 0.18); color: #ffb4b0; border: 1px solid rgba(200, 62, 55, 0.5);
+      border-radius: 999px; padding: 7px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .cms-btn:hover { background: var(--red); color: #fff; }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 56px;
+      background: radial-gradient(circle at 15% 10%, rgba(200, 62, 55, 0.18), transparent 42%),
+                  radial-gradient(circle at 85% 20%, rgba(212, 175, 55, 0.14), transparent 40%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 32px; align-items: center; }
+    @media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; } }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700;
+      color: var(--gold); letter-spacing: 0.06em; text-transform: uppercase;
+      background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.28);
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 16px;
+    }
+    .hero h1 { font-size: clamp(28px, 4vw, 44px); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 16px; }
+    .hero p { font-size: 16px; color: var(--muted); max-width: 600px; margin-bottom: 24px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, var(--gold), #b99326); color: #111;
+      font-weight: 700; font-size: 14px; padding: 12px 22px; border-radius: 10px;
+      border: none; cursor: pointer; text-decoration: none;
+    }
+    .btn.ghost {
+      background: var(--surface-2); color: #fff; border: 1px solid var(--border);
+    }
+    .hero-card {
+      background: linear-gradient(180deg, rgba(25,32,48,0.9), rgba(18,23,34,0.95));
+      border: 1px solid rgba(212, 175, 55, 0.28); border-radius: 20px; padding: 24px;
+    }
+    .hero-card h3 { font-size: 15px; color: var(--gold); margin-bottom: 14px; }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .stat { background: rgba(11,14,20,0.65); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .stat .v { font-size: 24px; font-weight: 800; color: #fff; }
+    .stat .l { font-size: 12px; color: var(--muted); }
+    .gfw-badge {
+      font-size: 12.5px; color: #a7f3d0; background: rgba(16,185,129,0.12);
+      border: 1px solid rgba(16,185,129,0.35); border-radius: 10px; padding: 10px 12px;
+    }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px; margin-bottom: 26px; }
+    .sec-head h2 { font-size: 28px; letter-spacing: -0.02em; }
+    .sec-head p { color: var(--muted); font-size: 14.5px; max-width: 560px; }
+
+    /* 6 Directions */
+    .dir-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 860px) { .dir-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .dir-grid { grid-template-columns: 1fr; } }
+    .dir-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px; cursor: pointer; transition: 0.2s; position: relative;
+    }
+    .dir-card:hover, .dir-card.active {
+      border-color: var(--gold); transform: translateY(-2px);
+      background: linear-gradient(180deg, rgba(212,175,55,0.08), var(--surface));
+    }
+    .dir-num { font-size: 11.5px; font-weight: 800; color: var(--gold); margin-bottom: 6px; }
+    .dir-card h3 { font-size: 17px; margin-bottom: 6px; }
+    .dir-card p { font-size: 13.2px; color: var(--muted); margin-bottom: 10px; }
+    .dir-meta { font-size: 12px; color: #cbd5e1; font-weight: 600; }
+
+    /* Light News Section */
+    .news-sec { background: var(--light); color: var(--ink); }
+    .news-sec .sec-head p { color: var(--ink-muted); }
+    .filter-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      background: #fff; border: 1px solid var(--border-light); color: var(--ink-muted);
+      padding: 7px 13px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .news-tools { display: flex; gap: 8px; flex-wrap: wrap; }
+    .news-tools input, .news-tools select {
+      background: #fff; border: 1px solid var(--border-light); color: var(--ink);
+      border-radius: 9px; padding: 8px 12px; font-size: 13px;
+    }
+    .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    @media (max-width: 900px) { .news-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .news-grid { grid-template-columns: 1fr; } }
+    .ncard {
+      background: #fff; border: 1px solid var(--border-light); border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+    .ncard-cover {
+      height: 130px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between;
+      color: #fff; background: linear-gradient(135deg, #1b2436, #2d1b24);
+    }
+    .ncard-body { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+    .ntags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ntag {
+      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px;
+      background: rgba(255,255,255,0.16); color: #fff;
+    }
+    .ntag.video { background: var(--red); }
+    .ncard h4 { font-size: 15.5px; line-height: 1.35; }
+    .ncard p { font-size: 13px; color: var(--ink-muted); flex: 1; }
+    .ncard-foot { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-muted); padding-top: 8px; border-top: 1px solid var(--border-light); }
+
+    /* Architecture comparison */
+    .arch-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .arch-table th, .arch-table td { text-align: left; padding: 12px; border-bottom: 1px solid var(--border); }
+    .arch-table th { color: var(--gold); font-size: 12px; text-transform: uppercase; background: var(--surface-2); }
+    .arch-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; overflow-x: auto; }
+
+    /* Modal CMS */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.72); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--surface); border: 1px solid rgba(212,175,55,0.4); border-radius: 18px;
+      max-width: 560px; width: 100%; padding: 22px; color: var(--text);
+    }
+    .modal h3 { font-size: 18px; margin-bottom: 6px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+    .field input, .field textarea, .field select {
+      width: 100%; background: var(--bg); color: #fff; border: 1px solid var(--border);
+      border-radius: 9px; padding: 9px 11px; font-size: 13.5px; font-family: inherit;
+    }
+    .chk-row { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; }
+    .chk-row label { display: inline-flex; align-items: center; gap: 5px; color: var(--text); cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#top">
+        <div class="crest">中俄</div>
+        <div>
+          <div class="logo-title" data-i18n="brandTitle">Российско-Китайский Центр</div>
+          <div class="logo-sub" data-i18n="brandSub">Санкт-Петербург · Бизнес · Культура</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#directions" data-i18n="navDir">Направления</a>
+        <a href="#news" data-i18n="navNews">Новости и события</a>
+        <a href="#platform" data-i18n="navArch">Платформа и CMS</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="cms-btn" id="openCmsBtn" data-i18n="cmsBtn">+ CMS Демо</button>
+        <div class="lang-switch" id="langSwitch">
+          <button class="active" data-lang="ru">RU</button>
+          <button data-lang="zh">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow" data-i18n="eyebrow">Санкт-Петербург · 6 ключевых направлений</div>
+        <h1 data-i18n="heroH1">Многофункциональный центр делового и культурного партнёрства России и Китая</h1>
+        <p data-i18n="heroP">Объединяем торговлю, инвестиции, деловые форумы, образование, культурные инициативы и премиальное гостеприимство на единой цифровой платформе на двух языках.</p>
+        <div class="btn-row">
+          <a href="#news" class="btn" data-i18n="btnNews">Лента новостей и анонсов</a>
+          <button class="btn ghost" id="heroCmsBtn" data-i18n="btnCms">Попробовать публикацию в CMS</button>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3 data-i18n="cardTitle">Архитектура под задачи центра</h3>
+        <div class="stat-grid">
+          <div class="stat"><div class="v">RU / 中文</div><div class="l" data-i18n="st1">2 полноценные версии</div></div>
+          <div class="stat"><div class="v">10–12</div><div class="l" data-i18n="st2">Основных страниц</div></div>
+          <div class="stat"><div class="v">1 клик</div><div class="l" data-i18n="st3">Автовывод по разделам</div></div>
+          <div class="stat"><div class="v">0.6 с</div><div class="l" data-i18n="st4">Загрузка в РФ и КНР</div></div>
+        </div>
+        <div class="gfw-badge" data-i18n="gfwBadge">
+          Без блокируемых в Китае скриптов (Google Fonts / внешних CDN) — сайт стабильно открывается в Петербурге, Пекине и Шанхае.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="directions">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="dirH2">6 направлений деятельности центра</h2>
+          <p data-i18n="dirP">Нажмите на любое направление — новости ниже автоматически отфильтруются под этот раздел (единая база публикаций).</p>
+        </div>
+      </div>
+      <div class="dir-grid" id="dirGrid"></div>
+    </div>
+  </section>
+
+  <section class="news-sec" id="news">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="newsH2">Единая новостная система и архив</h2>
+          <p data-i18n="newsP">Одна публикация попадает в общую ленту и автоматически дублируется на страницы выбранных направлений. Поддержка фото, видео и анонсов.</p>
+        </div>
+        <button class="btn" id="newsCmsBtn" data-i18n="addNewsBtn">+ Добавить новость (демо CMS)</button>
+      </div>
+
+      <div class="filter-bar">
+        <div class="chips" id="catChips"></div>
+        <div class="news-tools">
+          <input id="searchInput" type="text" placeholder="Поиск по новостям..." />
+          <select id="archiveSelect">
+            <option value="all">Весь архив (2026)</option>
+            <option value="2026-12">Декабрь 2026</option>
+            <option value="2026-11">Ноябрь 2026</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="news-grid" id="newsGrid"></div>
+    </div>
+  </section>
+
+  <section id="platform">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="archH2">Обоснование платформы: почему не только Tilda</h2>
+          <p data-i18n="archP">Сравнение под ваш сценарий: 10–12 страниц, двуязычие RU/ZH, частые новости и трафик из Китая.</p>
+        </div>
+      </div>
+      <div class="arch-card">
+        <table class="arch-table">
+          <thead>
+            <tr>
+              <th>Критерий</th>
+              <th>Кастомный сайт + простая CMS (Рекомендуем)</th>
+              <th>WordPress (чистая тема + ACF)</th>
+              <th>Tilda (Zero Block + Потоки)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Удобство для сотрудника</strong></td>
+              <td>Максимум: 4 поля, галочки направлений, загрузка фото/видео за 30 сек</td>
+              <td>Привычная админка, но больше лишних меню</td>
+              <td>Неудобно вести 2 языка в Потоках, ручное дублирование</td>
+            </tr>
+            <tr>
+              <td><strong>Скорость открытия в Китае (GFW)</strong></td>
+              <td>Молниеносно (сервер РФ, локальные шрифты и видео)</td>
+              <td>Хорошо при чистой теме без лишних плагинов</td>
+              <td>Частые тормоза из-за внешних скриптов и CDN Tilda</td>
+            </tr>
+            <tr>
+              <td><strong>Автовывод новости в нужные разделы</strong></td>
+              <td>Из коробки (мульти-категории + архив + поиск)</td>
+              <td>Из коробки через рубрики/таксономии</td>
+              <td>Ограничения виджетов Потоков и лимиты публикаций</td>
+            </tr>
+            <tr>
+              <td><strong>SEO RU / ZH (hreflang, ЧПУ)</strong></td>
+              <td>Идеальная структура /ru/ и /zh/, чистый HTML</td>
+              <td>Хорошо (Polylang / WPML)</td>
+              <td>Ограниченный контроль hreflang и архивных страниц</td>
+            </tr>
+            <tr>
+              <td><strong>Ежемесячная плата за платформу</strong></td>
+              <td>0 ₽ (только обычный хостинг ~300 ₽/мес)</td>
+              <td>0 ₽ (обычный хостинг)</td>
+              <td>От 1 250 ₽/мес постоянно + привязка к конструктору</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Mini-CMS Modal -->
+  <div class="modal-bg" id="cmsModal">
+    <div class="modal">
+      <h3 data-i18n="modalTitle">Демо CMS: публикация новости без программиста</h3>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:14px;" data-i18n="modalSub">Заполните 3 поля — новость сразу появится в общей ленте и на страницах отмеченных направлений.</p>
+      <div class="field">
+        <label>Заголовок новости (RU)</label>
+        <input id="fTitle" type="text" value="Делегация провинции Цзянсу посетила деловой центр в Петербурге" />
+      </div>
+      <div class="field">
+        <label>Краткий анонс</label>
+        <textarea id="fDesc" rows="2">Подписан меморандум о запуске совместного торгового павильона и обмене инвестиционными проектами в 2027 году.</textarea>
+      </div>
+      <div class="field">
+        <label>В какие разделы вывести автоматически:</label>
+        <div class="chk-row" id="fCats">
+          <label><input type="checkbox" value="business" checked /> Деловое сотрудничество</label>
+          <label><input type="checkbox" value="invest" checked /> Инвестиции</label>
+          <label><input type="checkbox" value="trade" /> Торговля</label>
+          <label><input type="checkbox" value="culture" /> Культура</label>
+          <label><input type="checkbox" value="edu" /> Образование</label>
+          <label><input type="checkbox" value="hosp" /> Гостеприимство</label>
+        </div>
+      </div>
+      <div class="field">
+        <label>Тип публикации</label>
+        <select id="fType">
+          <option value="news">Новость с фото</option>
+          <option value="video">Видеорепортаж</option>
+          <option value="event">Анонс мероприятия</option>
+        </select>
+      </div>
+      <div class="btn-row" style="justify-content:flex-end;">
+        <button class="btn ghost" id="closeCmsBtn">Отмена</button>
+        <button class="btn" id="publishBtn">Опубликовать на сайт</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const i18n = {
+      ru: {
+        brandTitle: "Российско-Китайский Центр",
+        brandSub: "Санкт-Петербург · Бизнес · Культура",
+        navDir: "Направления",
+        navNews: "Новости и события",
+        navArch: "Платформа и CMS",
+        cmsBtn: "+ CMS Демо",
+        eyebrow: "Санкт-Петербург · 6 ключевых направлений",
+        heroH1: "Многофункциональный центр делового и культурного партнёрства России и Китая",
+        heroP: "Объединяем торговлю, инвестиции, деловые форумы, образование, культурные инициативы и премиальное гостеприимство на единой цифровой платформе на двух языках.",
+        btnNews: "Лента новостей и анонсов",
+        btnCms: "Попробовать публикацию в CMS",
+        cardTitle: "Архитектура под задачи центра",
+        st1: "2 полноценные версии",
+        st2: "Основных страниц",
+        st3: "Автовывод по разделам",
+        st4: "Загрузка в РФ и КНР",
+        gfwBadge: "Без блокируемых в Китае скриптов (Google Fonts / внешних CDN) — сайт стабильно открывается в Петербурге, Пекине и Шанхае.",
+        dirH2: "6 направлений деятельности центра",
+        dirP: "Нажмите на любое направление — новости ниже автоматически отфильтруются под этот раздел (единая база публикаций).",
+        newsH2: "Единая новостная система и архив",
+        newsP: "Одна публикация попадает в общую ленту и автоматически дублируется на страницы выбранных направлений. Поддержка фото, видео и анонсов.",
+        addNewsBtn: "+ Добавить новость (демо CMS)",
+        archH2: "Обоснование платформы: почему не только Tilda",
+        archP: "Сравнение под ваш сценарий: 10–12 страниц, двуязычие RU/ZH, частые новости и трафик из Китая.",
+        all: "Все направления"
+      },
+      zh: {
+        brandTitle: "俄中多功能合作中心",
+        brandSub: "圣彼得堡 · 商务 · 文化",
+        navDir: "核心板块",
+        navNews: "新闻与活动",
+        navArch: "平台与CMS",
+        cmsBtn: "+ CMS 演示",
+        eyebrow: "圣彼得堡 · 六大核心合作板块",
+        heroH1: "圣彼得堡俄中经贸、投资与文化多功能合作中心",
+        heroP: "汇聚商务合作、双边贸易、产业投资、文化交流、教育合作与高端接待，打造中俄双语一体化数字门户。",
+        btnNews: "浏览新闻与活动预告",
+        btnCms: "体验一键发布新闻",
+        cardTitle: "面向双语门户的技术架构",
+        st1: "完整双语版本",
+        st2: "核心功能页面",
+        st3: "多板块自动同步",
+        st4: "中俄极速访问",
+        gfwBadge: "不依赖海外受限脚本与字体，确保在圣彼得堡、北京与上海均可极速稳定打开。",
+        dirH2: "中心六大核心板块",
+        dirP: "点击任意板块，下方新闻动态将自动筛选对应内容（统一内容数据库管理）。",
+        newsH2: "统一新闻发布系统与归档",
+        newsP: "一次发布即可同步展示于总新闻流及所选板块页面，支持图文、视频与活动预告。",
+        addNewsBtn: "+ 发布新动态 (CMS演示)",
+        archH2: "平台选型建议：为何优于传统建站工具",
+        archP: "针对10-12个页面、中俄双语、高频新闻发布及中国境内访问速度的综合对比。",
+        all: "全部板块"
+      }
+    };
+
+    const directions = [
+      { id: "business", ru: "Деловое сотрудничество", zh: "商务合作", descRu: "Переговорные, B2B-миссии, сопровождение контрактов и форумы.", descZh: "商务洽谈、企业代表团接待、论坛与跨境合作对接。" },
+      { id: "trade", ru: "Торговля", zh: "双边贸易", descRu: "Выставочные павильоны, логистика и прямой выход на поставщиков.", descZh: "商品展销馆、供应链物流与中俄优质供应商直连。" },
+      { id: "invest", ru: "Инвестиции", zh: "产业投资", descRu: "Сопровождение совместных проектов в СПб и Северо-Западе.", descZh: "圣彼得堡及西北联邦区重点联合投资项目落地支持。" },
+      { id: "culture", ru: "Культура", zh: "文化交流", descRu: "Выставки, фестивали, гастроли и гуманитарные программы.", descZh: "艺术展览、文化节庆、演出交流与人文合作项目。" },
+      { id: "edu", ru: "Образование", zh: "教育合作", descRu: "Партнёрство вузов, языковые школы и стажировки.", descZh: "高校合作、语言培训中心及青年学者互访项目。" },
+      { id: "hosp", ru: "Гостеприимство", zh: "酒店与接待", descRu: "Приём делегаций, конгресс-залы и гастрономические пространства.", descZh: "高端代表团接待、国际会议厅及特色餐饮空间。" }
+    ];
+
+    const newsItems = [
+      {
+        id: 1, date: "19.12.2026", month: "2026-12", type: "video", cats: ["business", "invest"],
+        titleRu: "Итоги Зимнего российско-китайского инвестиционного форума в Санкт-Петербурге",
+        titleZh: "圣彼得堡冬季俄中投资论坛圆满落幕",
+        descRu: "Более 240 компаний из Шанхая, Шэньчжэня и Петербурга обсудили локализацию производств и новые логистические коридоры.",
+        descZh: "来自上海、深圳与圣彼得堡的240余家企业就产业本地化与物流新通道达成多项合作意向。"
+      },
+      {
+        id: 2, date: "14.12.2026", month: "2026-12", type: "event", cats: ["culture", "hosp"],
+        titleRu: "Анонс: Неделя чайной культуры и современной каллиграфии в январе 2027",
+        titleZh: "活动预告：2027年1月中国茶文化与当代书法艺术周",
+        descRu: "Открыта регистрация на мастер-классы мастеров из Ханчжоу и деловой вечер в конгресс-холле центра.",
+        descZh: "杭州茶艺大师工作坊与中心会客厅商务雅集现已开放预约报名。"
+      },
+      {
+        id: 3, date: "08.12.2026", month: "2026-12", type: "news", cats: ["trade", "business"],
+        titleRu: "Открыт постоянный шоурум промышленного оборудования и электроники из КНР",
+        titleZh: "中国工业设备与智能电子常设展厅正式启用",
+        descRu: "Российские закупщики могут тестировать образцы и проводить прямые переговоры с заводами в Санкт-Петербурге.",
+        descZh: "俄罗斯采购商可在圣彼得堡现场体验样机并与中国源头工厂直接洽谈。"
+      },
+      {
+        id: 4, date: "25.11.2026", month: "2026-11", type: "news", cats: ["edu", "culture"],
+        titleRu: "Запуск совместной программы стажировок студентов СПбГУ и Фуданьского университета",
+        titleZh: "圣彼得堡国立大学与复旦大学联合实习项目启动",
+        descRu: "Первые 30 участников пройдут практику в компаниях-резидентах центра по направлениям международной торговли и права.",
+        descZh: "首批30名学员将在中心入驻企业开展国际贸易与跨境法律方向实践。"
+      }
+    ];
+
+    let lang = "ru";
+    let activeCat = "all";
+
+    function applyI18n() {
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.dataset.i18n;
+        if (i18n[lang][k]) el.textContent = i18n[lang][k];
+      });
+      document.getElementById("searchInput").placeholder = lang === "ru" ? "Поиск по новостям..." : "搜索新闻动态...";
+    }
+
+    function renderDirections() {
+      const grid = document.getElementById("dirGrid");
+      grid.innerHTML = directions.map((d, i) => {
+        const cnt = newsItems.filter(n => n.cats.includes(d.id)).length;
+        return `
+          <div class="dir-card ${activeCat === d.id ? "active" : ""}" data-id="${d.id}">
+            <div class="dir-num">0${i + 1}</div>
+            <h3>${lang === "ru" ? d.ru : d.zh}</h3>
+            <p>${lang === "ru" ? d.descRu : d.descZh}</p>
+            <div class="dir-meta">${lang === "ru" ? `Публикаций в разделе: ${cnt}` : `相关动态: ${cnt} 篇`} →</div>
+          </div>
+        `;
+      }).join("");
+      grid.querySelectorAll(".dir-card").forEach(c => {
+        c.addEventListener("click", () => {
+          activeCat = activeCat === c.dataset.id ? "all" : c.dataset.id;
+          renderDirections();
+          renderChips();
+          renderNews();
+          document.getElementById("news").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+    }
+
+    function renderChips() {
+      const el = document.getElementById("catChips");
+      const allBtn = `<button class="chip ${activeCat === "all" ? "active" : ""}" data-cat="all">${i18n[lang].all}</button>`;
+      const rest = directions.map(d => `
+        <button class="chip ${activeCat === d.id ? "active" : ""}" data-cat="${d.id}">${lang === "ru" ? d.ru : d.zh}</button>
+      `).join("");
+      el.innerHTML = allBtn + rest;
+      el.querySelectorAll(".chip").forEach(b => {
+        b.addEventListener("click", () => {
+          activeCat = b.dataset.cat;
+          renderDirections();
+          renderChips();
+          renderNews();
+        });
+      });
+    }
+
+    function renderNews() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const m = document.getElementById("archiveSelect").value;
+      const filtered = newsItems.filter(n => {
+        if (activeCat !== "all" && !n.cats.includes(activeCat)) return false;
+        if (m !== "all" && n.month !== m) return false;
+        const txt = (n.titleRu + " " + n.descRu + " " + n.titleZh + " " + n.descZh).toLowerCase();
+        if (q && !txt.includes(q)) return false;
+        return true;
+      });
+
+      const grid = document.getElementById("newsGrid");
+      if (!filtered.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1; padding:24px; color:#5a657d;">${lang === "ru" ? "По выбранному фильтру публикаций пока нет." : "当前筛选条件下暂无动态。"}</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(n => {
+        const badge = n.type === "video" ? (lang === "ru" ? "▶ Видео" : "▶ 视频") : n.type === "event" ? (lang === "ru" ? "★ Анонс" : "★ 活动预告") : (lang === "ru" ? "Новость" : "新闻");
+        const catNames = n.cats.map(cid => {
+          const d = directions.find(x => x.id === cid);
+          return d ? (lang === "ru" ? d.ru : d.zh) : cid;
+        });
+        return `
+          <article class="ncard">
+            <div class="ncard-cover">
+              <div class="ntags">
+                <span class="ntag ${n.type === "video" ? "video" : ""}">${badge}</span>
+                ${catNames.map(cn => `<span class="ntag">${cn}</span>`).join("")}
+              </div>
+              <div style="font-size:12px; opacity:0.85;">${n.date}</div>
+            </div>
+            <div class="ncard-body">
+              <h4>${lang === "ru" ? n.titleRu : n.titleZh}</h4>
+              <p>${lang === "ru" ? n.descRu : n.descZh}</p>
+              <div class="ncard-foot">
+                <span>${catNames.join(" · ")}</span>
+                <strong>${lang === "ru" ? "Читать →" : "详情 →"}</strong>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("langSwitch").addEventListener("click", e => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      lang = b.dataset.lang;
+      document.querySelectorAll("#langSwitch button").forEach(x => x.classList.toggle("active", x === b));
+      applyI18n();
+      renderDirections();
+      renderChips();
+      renderNews();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderNews);
+    document.getElementById("archiveSelect").addEventListener("change", renderNews);
+
+    const modal = document.getElementById("cmsModal");
+    ["openCmsBtn", "heroCmsBtn", "newsCmsBtn"].forEach(id => {
+      document.getElementById(id).addEventListener("click", () => modal.classList.add("open"));
+    });
+    document.getElementById("closeCmsBtn").addEventListener("click", () => modal.classList.remove("open"));
+    document.getElementById("publishBtn").addEventListener("click", () => {
+      const title = document.getElementById("fTitle").value.trim();
+      const desc = document.getElementById("fDesc").value.trim();
+      const cats = Array.from(document.querySelectorAll("#fCats input:checked")).map(x => x.value);
+      const type = document.getElementById("fType").value;
+      if (!title || !cats.length) return alert("Укажите заголовок и хотя бы одно направление.");
+      newsItems.unshift({
+        id: Date.now(), date: "21.12.2026", month: "2026-12", type, cats,
+        titleRu: title, titleZh: "【新发布】" + title, descRu: desc, descZh: desc
+      });
+      modal.classList.remove("open");
+      activeCat = "all";
+      renderDirections();
+      renderChips();
+      renderNews();
+      document.getElementById("news").scrollIntoView({ behavior: "smooth" });
+    });
+
+    applyI18n();
+    renderDirections();
+    renderChips();
+    renderNews();
+  </script>
+</body>
+</html>
