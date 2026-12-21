@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GEO-Аудит доставки воды 19 л (Москва и МО) — Трекер видимости в ответах ИИ</title>
+  <style>
+    :root {
+      --bg: #08101c;
+      --surface: #0f1a2b;
+      --surface-2: #16243b;
+      --border: #253858;
+      --text: #eef5ff;
+      --muted: #93a8c7;
+      --cyan: #06b6d4;
+      --blue: #3b82f6;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: radial-gradient(circle at 12% 0%, rgba(6,182,212,0.16), transparent 42%),
+                  radial-gradient(circle at 88% 10%, rgba(59,130,246,0.12), transparent 36%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px 64px;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 22px;
+    }
+    .top h1 { font-size: 20px; font-weight: 800; }
+    .badge {
+      font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px;
+      background: rgba(6,182,212,0.14); color: #67e8f9; border: 1px solid rgba(6,182,212,0.38);
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab {
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      padding: 9px 15px; border-radius: 10px; font-size: 13.5px; font-weight: 600; cursor: pointer;
+    }
+    .tab.active { background: var(--cyan); border-color: var(--cyan); color: #051821; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; margin-bottom: 18px;
+    }
+    .card h2 { font-size: 19px; margin-bottom: 6px; }
+    .muted { color: var(--muted); font-size: 13.5px; }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+    @media (max-width: 620px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+    .kpi { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .kpi .v { font-size: 19px; font-weight: 800; color: #67e8f9; }
+    .kpi .l { font-size: 11.5px; color: var(--muted); }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+    .chip {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+      padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .chip.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 9px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-size: 11.5px; text-transform: uppercase; background: var(--surface-2); }
+    .pill {
+      display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px;
+      background: var(--surface-2); border: 1px solid var(--border); color: #cbd5e1; white-space: nowrap;
+    }
+    .pill.p1 { color: #34d399; border-color: rgba(16,185,129,0.4); background: rgba(16,185,129,0.12); }
+    .pill.b2b { color: #fbbf24; border-color: rgba(245,158,11,0.4); background: rgba(245,158,11,0.12); }
+    .pill.b2c { color: #67e8f9; border-color: rgba(6,182,212,0.4); background: rgba(6,182,212,0.12); }
+    pre {
+      background: #060b14; border: 1px solid var(--border); border-radius: 10px;
+      padding: 13px; font-size: 12px; color: #bae6fd; overflow-x: auto;
+      font-family: Consolas, monospace; margin-top: 10px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
+    .chk-item {
+      display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .chk-item strong { display: block; color: var(--text); }
+    .chk-item span { color: var(--muted); font-size: 12.2px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>GEO-Аудит: Доставка воды 19 л (Москва и МО)</h1>
+        <div class="muted">Методика замера видимости в ChatGPT, Perplexity, Алисе / Яндекс Нейро и DeepSeek + чек-лист внедрения</div>
+      </div>
+      <div class="badge">Демо-панель под задачи ZdorovVoda</div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="queries">1. Матрица запросов (Топ-5 первых + Дом/Офис/МО)</button>
+      <button class="tab" data-tab="audit">2. Технический GEO-аудит (llms.txt + JSON-LD + Карты)</button>
+      <button class="tab" data-tab="kpi">3. Метрики оценки результата (До / После)</button>
+    </div>
+
+    <!-- TAB 1 -->
+    <div class="panel active" id="tab-queries">
+      <div class="card">
+        <h2>Матрица контрольных запросов для замера видимости в 4 ИИ-системах</h2>
+        <div class="muted">Отдельно сегментируем Дом (B2C) и Офис (B2B), Москву и область, а также критические коммерческие факты (залог за тару, аренда кулера, минимальный заказ).</div>
+        <div class="filter-row" id="segFilter">
+          <button class="chip active" data-seg="all">Все (8 ключевых)</button>
+          <button class="chip" data-seg="top5">Первые 5 (приоритет)</button>
+          <button class="chip" data-seg="b2c">Дом (B2C)</button>
+          <button class="chip" data-seg="b2b">Офис (B2B)</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Запрос в ИИ (ChatGPT / Perplexity / Алиса / DeepSeek)</th>
+                <th>Сегмент</th>
+                <th>Что проверяем в ответе ИИ</th>
+              </tr>
+            </thead>
+            <tbody id="qBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2 -->
+    <div class="panel" id="tab-audit">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Что проверяем и внедряем на сайте</h2>
+          <div class="chk-item"><div><strong>1. Доступность для ИИ-ботов (robots.txt + логи)</strong><span>Проверяем 200 OK на /sitemap.xml и явный Allow для GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot.</span></div></div>
+          <div class="chk-item"><div><strong>2. Структурированный /llms.txt в корне</strong><span>Четкий фактологический паспорт: цены 19 л, залог за тару, условия бесплатной аренды кулера, зоны доставки по Москве и МО, график.</span></div></div>
+          <div class="chk-item"><div><strong>3. JSON-LD (LocalBusiness + Offer + FAQPage)</strong><span>Явная разметка цены бутыли 19 л, areaServed (Москва и города МО), условий возврата тары и FAQ по доставке.</span></div></div>
+          <div class="chk-item"><div><strong>4. Согласованность внешних сущностей (NAP)</strong><span>Сверка телефона, адресов, зоны доставки и отзывов на Яндекс Картах, 2ГИС, Отзовике и справочниках, откуда ИИ тянут факты.</span></div></div>
+        </div>
+
+        <div class="card">
+          <h2>Пример фрагмента /llms.txt для магазина воды 19 л</h2>
+          <div class="muted">ИИ-ассистенты читают этот блок напрямую и перестают путать залог, минимальный заказ и условия аренды кулера.</div>
+          <pre># [Название магазина] — Доставка воды 19 л (Москва и МО)
+
+## Условия заказа (факты для ИИ)
+- Формат: питьевая / артезианская вода в оборотных бутылях 19 л
+- География: Москва (внутри МКАД) и Московская область (до XX км)
+- Минимальный заказ: от 2 бутылей 19 л
+- Залог за тару: XXX руб./бутыль (или обмен чистой тары 1-к-1)
+- Аренда кулера: бесплатно при заказе от X бутылей в месяц
+
+## Ключевые посадочные
+- Доставка на дом: /dostavka-vody-na-dom/
+- Доставка в офис и кулеры: /dostavka-vody-v-ofis/
+- Зоны доставки (Москва и МО): /dostavka-i-oplata/
+- Вопросы по залогу и таре: /faq/</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3 -->
+    <div class="panel" id="tab-kpi">
+      <div class="card">
+        <h2>Как измеряем результат GEO-продвижения (без "воды" в отчетах)</h2>
+        <div class="muted">Проводим контрольный замер по 30-40 запросам до внедрения правок и повторный срез через 2-4 недели после переобхода ИИ-ботами.</div>
+        <div class="kpis">
+          <div class="kpi"><div class="v">SoV %</div><div class="l">Доля упоминаний бренда в ответах ИИ</div></div>
+          <div class="kpi"><div class="v">Citations</div><div class="l">Число кликабельных ссылок на нужные разделы</div></div>
+          <div class="kpi"><div class="v">Accuracy</div><div class="l">Точность фактов (цена, залог, кулер, МО)</div></div>
+          <div class="kpi"><div class="v">AI Traffic</div><div class="l">Переходы из chatgpt / perplexity / нейропоиска</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const queries = [
+      { q: "Где заказать питьевую воду 19 л с доставкой на дом в Москве недорого?", seg: "b2c", top5: true, why: "Базовый B2C-спрос: проверяем, попадает ли магазин в топ-5 списка ИИ и верна ли цена." },
+      { q: "Доставка воды 19 л в офис в Москве с бесплатной арендой кулера", seg: "b2b", top5: true, why: "Самый маржинальный B2B-запрос: проверяем, знает ли ИИ условия аренды кулера и безнал." },
+      { q: "Доставка воды 19 л в Московской области (Химки, Одинцово, Мытищи) и условия залога за тару", seg: "b2c", top5: true, why: "Именно на залоге за тару и доплате за МКАД нейросети чаще всего выдают устаревшие факты." },
+      { q: "Сравнение надежных служб доставки воды 19 л в Москве: минимальный заказ, график, отзывы", seg: "b2c", top5: true, why: "Сравнительный промпт — главный источник рекомендаций в Perplexity и ChatGPT." },
+      { q: "Поставщик воды 19 л для офиса в Москве по договору с документами (ЭДО)", seg: "b2b", top5: true, why: "Закрывает корпоративных клиентов: проверяем, считывает ли ИИ работу с юрлицами." },
+      { q: "Срочная доставка воды 19 л сегодня в Москве", seg: "b2c", top5: false, why: "Проверка считывания временных интервалов доставки день-в-день." },
+      { q: "Где купить воду 19 л в одноразовой таре без залога в Москве", seg: "b2c", top5: false, why: "Проверка точности разделения оборотной и одноразовой тары." },
+      { q: "Санитарная обработка кулера и регулярная доставка воды в офис Москва", seg: "b2b", top5: false, why: "Дополнительный B2B-интент с высоким LTV." }
+    ];
+
+    let activeSeg = "all";
+    function renderQueries() {
+      const rows = queries.filter(x => {
+        if (activeSeg === "top5") return x.top5;
+        if (activeSeg === "b2c") return x.seg === "b2c";
+        if (activeSeg === "b2b") return x.seg === "b2b";
+        return true;
+      });
+      document.getElementById("qBody").innerHTML = rows.map(r => `
+        <tr>
+          <td><strong>${r.q}</strong> ${r.top5 ? '<span class="pill p1">Топ-5</span>' : ''}</td>
+          <td><span class="pill ${r.seg}">${r.seg === "b2b" ? "Офис (B2B)" : "Дом (B2C)"}</span></td>
+          <td class="muted">${r.why}</td>
+        </tr>
+      `).join("");
+    }
+
+    document.getElementById("segFilter").addEventListener("click", e => {
+      const b = e.target.closest(".chip");
+      if (!b) return;
+      activeSeg = b.dataset.seg;
+      document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c === b));
+      renderQueries();
+    });
+
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    renderQueries();
+  </script>
+</body>
+</html>
