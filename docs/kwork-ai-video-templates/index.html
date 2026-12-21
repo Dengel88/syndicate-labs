@@ -157,6 +157,26 @@
     .stage .tag { font-size: 11.5px; color: var(--accent-2); font-weight: 700; margin-bottom: 6px; }
     .stage h4 { font-size: 15px; margin-bottom: 6px; }
     .stage p { font-size: 13px; color: var(--muted); }
+    .matrix-card { margin-top: 26px; }
+    .matrix-card h3 { font-size: 18px; margin-bottom: 6px; }
+    .matrix-card .sub { margin-bottom: 14px; }
+    .table-wrap { overflow-x: auto; }
+    table.matrix {
+      width: 100%; border-collapse: collapse; font-size: 13px;
+    }
+    table.matrix th, table.matrix td {
+      text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;
+    }
+    table.matrix th {
+      color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em;
+      background: var(--surface-2);
+    }
+    table.matrix td strong { color: var(--text); }
+    .why-box {
+      border-radius: 10px; padding: 10px 12px; font-size: 12.8px; margin-bottom: 12px;
+      background: rgba(124,92,255,0.09); border: 1px solid rgba(124,92,255,0.32); color: #dce3f7;
+    }
+    .why-box strong { color: #c4b5ff; }
     .toast {
       position: fixed; right: 20px; bottom: 20px; background: var(--accent-2); color: #081310;
       font-weight: 700; font-size: 13px; padding: 10px 16px; border-radius: 10px;
@@ -238,15 +258,17 @@
             <label for="modelSelect">Целевая видеомодель площадки</label>
             <select id="modelSelect">
               <option value="default">Рекомендуемая (по шаблону)</option>
-              <option value="kling">Kling 3.0 / 4.5 Pro</option>
-              <option value="veo3">Veo 3.1 (Audio-Native)</option>
-              <option value="hailuo">MiniMax H3 / H3 Max</option>
-              <option value="wan">Wan 2.2 / 3.0 (ComfyUI / API)</option>
-              <option value="ltx">LTX-2.5 (Fast + Audio)</option>
+              <option value="kling">Kling 3.0 Pro / Motion Control</option>
+              <option value="seedance">Seedance 2.5 (Multi-shot / 30 refs)</option>
+              <option value="veo3">Veo 3.1 (Фотореализм + звук)</option>
+              <option value="hailuo">MiniMax H3 (2K / только финал)</option>
+              <option value="wan">Wan 3.0 (Стилизация / до 30 с)</option>
+              <option value="grok">Grok Video 1.5 (Эконом / массовый)</option>
             </select>
           </div>
         </div>
 
+        <div class="why-box" id="insWhy"></div>
         <div class="alert" id="simAlert"></div>
 
         <div class="sec-title"><span>Пайплайн и системный промпт</span><span id="insCost"></span></div>
@@ -259,6 +281,67 @@
           <button class="btn" id="copyJsonBtn">Скопировать JSON шаблона</button>
           <button class="btn secondary" id="copyPromptBtn">Скопировать только промпт</button>
         </div>
+      </div>
+    </div>
+
+    <div class="card matrix-card">
+      <h3>Матрица выбора нейросети: какую модель ставим в шаблон и почему</h3>
+      <div class="sub">Не гоняем все тренды через одну дорогую модель — подбираем движок под механику ролика, стабильность лица и экономику токенов бота.</div>
+      <div class="table-wrap">
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th>Механика трендового шаблона</th>
+              <th>Основная модель</th>
+              <th>Эконом / запасная</th>
+              <th>Почему именно она (из практики)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Переход A -&gt; B / смена образа</strong></td>
+              <td>Kling 3.0 Pro (Start/End)</td>
+              <td>MiniMax H3, FLUX 3 Video</td>
+              <td>Лучшая пластика человека и удержание лица при морфинге между двумя опорными кадрами.</td>
+            </tr>
+            <tr>
+              <td><strong>Повтор танца / движения по видео</strong></td>
+              <td>Kling 3.0 Motion Control</td>
+              <td>Seedance 2.5 (@Video)</td>
+              <td>Точно переносит траекторию тела и камеры с эталонного ролика на фото юзера без сломанных рук.</td>
+            </tr>
+            <tr>
+              <td><strong>Сцена из 2-6 планов / консистентный герой</strong></td>
+              <td>Seedance 2.5</td>
+              <td>Wan 3.0, Kling 3.0 Multi-shot</td>
+              <td>Держит до 30 референсов и до 30 с за проход + встроенный draft-режим для дешёвой отладки шаблона.</td>
+            </tr>
+            <tr>
+              <td><strong>Говорящий мем / фотореализм 4-8 с</strong></td>
+              <td>Veo 3.1</td>
+              <td>Kling 3.0, Grok Video 1.5</td>
+              <td>Лучший фотореализм, естественная мимика и нативный звук/речь в одном проходе без отдельного TTS.</td>
+            </tr>
+            <tr>
+              <td><strong>«Как мы пришли к этому финалу»</strong></td>
+              <td>MiniMax H3 (End-frame only)</td>
+              <td>-</td>
+              <td>Уникальный режим генерации только от финального кадра + нативное 2K и сильная мимика.</td>
+            </tr>
+            <tr>
+              <td><strong>Стилизация (фигурка, аниме, пластилин)</strong></td>
+              <td>Wan 3.0</td>
+              <td>Seedance 2.5</td>
+              <td>Не срывается обратно в фотореализм через 1 секунду и стабильно держит стилизованную фактуру.</td>
+            </tr>
+            <tr>
+              <td><strong>Массовые недорогие шаблоны в боте</strong></td>
+              <td>Grok Video 1.5</td>
+              <td>Kling 3.0 Turbo / Seedance Mini</td>
+              <td>Минимальная себестоимость генерации при хорошем I2V качестве — высокая маржа на массовом трафике.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
 
@@ -289,8 +372,9 @@
         id: "era-outfit-morph",
         cat: "morph",
         title: "01. Мгновенная смена образа / эпохи",
-        model: "Kling 4.5 / 3.0 (Start-End Frame)",
-        pipeline: "2-step: FLUX 3 Klein -> Kling 4.5",
+        model: "Kling 3.0 Pro (Start-End Frame)",
+        pipeline: "2-step: GPT Image 2.5 / FLUX 3 -> Kling 3.0",
+        why: "Kling 3.0 лучше остальных держит пластику человека и геометрию лица при плавном морфинге от стартового кадра к конечному. Пре-кадр через GPT Image 2.5 / FLUX 3 фиксирует новый образ до анимации.",
         passRate: 92,
         duration: "5 сек · 9:16",
         tokens: "~1.4x (пре-кадр + I2V)",
@@ -309,8 +393,9 @@
         id: "childhood-hug",
         cat: "emotion",
         title: "02. Объятия с собой из детства / два фото",
-        model: "Kling 3.0 Pro / MiniMax H3",
+        model: "Kling 3.0 Pro / Seedance 2.5",
         pipeline: "2-step: Composite Ref -> I2V",
+        why: "Для взаимодействия двух людей (объятия, прикосновения) Kling 3.0 Pro и Seedance 2.5 дают минимум брака по рукам и не путают лица при сближении.",
         passRate: 89,
         duration: "5 сек · 9:16",
         tokens: "~1.3x (композит + I2V)",
@@ -329,8 +414,9 @@
         id: "bullet-time-360",
         cat: "camera",
         title: "03. Кино-облёт 360 / Bullet Time",
-        model: "Kling 4.5 Camera / Higgsfield Motion",
-        pipeline: "1-step: Direct I2V + Camera Preset",
+        model: "Kling 3.0 Motion Control / Seedance 2.5",
+        pipeline: "1-step: Direct I2V + Motion Control",
+        why: "Kling 3.0 Motion Control переносит готовую эталонную орбиту камеры с референс-клипа, поэтому угол облёта и скорость повторяются у всех пользователей одинаково.",
         passRate: 93,
         duration: "5 сек · 9:16",
         tokens: "~1.0x (1 прогон I2V)",
@@ -349,8 +435,9 @@
         id: "collectible-toy-box",
         cat: "style",
         title: "04. Живая коллекционная фигурка в коробке",
-        model: "Veo 3.1 / MiniMax H3",
+        model: "Wan 3.0 / MiniMax H3",
         pipeline: "2-step: Toy-Box Pre-frame -> I2V",
+        why: "Wan 3.0 идеально держит стилизацию (винил, пластилин, аниме) до конца ролика и не скатывается в фотореализм, а MiniMax H3 даёт нативное 2K и чёткие блики на пластике.",
         passRate: 94,
         duration: "5 сек · 9:16",
         tokens: "~1.3x (пре-кадр + I2V)",
@@ -369,8 +456,9 @@
         id: "whip-pan-travel",
         cat: "camera",
         title: "05. Whip-Pan телепорт по локациям",
-        model: "Kling 4.5 / LTX-2.5",
+        model: "MiniMax H3 (End-frame) / Kling 3.0",
         pipeline: "2-step: Location End-frame -> Start-End",
+        why: "Для телепорта через whip-pan можно идти как через Kling 3.0 Start-End, так и через уникальный режим MiniMax H3 'только последний кадр', когда нужно эффектно подвести к финальной локации.",
         passRate: 88,
         duration: "5 сек · 9:16",
         tokens: "~1.4x (пре-кадр + Start-End)",
@@ -389,8 +477,9 @@
         id: "viral-pet-talk",
         cat: "style",
         title: "06. Говорящий питомец / Мем-реакция со звуком",
-        model: "Veo 3.1 / Kling 4.5 Audio-Native",
-        pipeline: "1-step: Audio-Native / Lip-Sync",
+        model: "Veo 3.1 (Audio-Native) / Grok 1.5",
+        pipeline: "1-step: Audio-Native (4-8 сек)",
+        why: "Veo 3.1 даёт лучший фотореализм и нативную речь/SFX за один проход (без склейки с внешним TTS), а для дешёвых тарифов бота этот же шаблон легко портируется на Grok Video 1.5.",
         passRate: 91,
         duration: "6 сек · 9:16",
         tokens: "~1.1x (I2V + audio/lipsync)",
@@ -448,16 +537,18 @@
       const risk = t.risks[photo];
 
       const effectiveModel = modelOverride === "default" ? t.model : {
-        kling: "Kling 3.0 / 4.5 Pro",
+        kling: "Kling 3.0 Pro / Motion Control",
+        seedance: "Seedance 2.5 (Multi-shot / 30 refs)",
         veo3: "Veo 3.1 (Audio-Native)",
-        hailuo: "MiniMax H3 / H3 Max",
-        wan: "Wan 2.2 / 3.0 (ComfyUI / API)",
-        ltx: "LTX-2.5 (Fast + Audio)"
+        hailuo: "MiniMax H3 (2K / End-frame)",
+        wan: "Wan 3.0 (Стилизация / до 30 с)",
+        grok: "Grok Video 1.5 (Эконом I2V)"
       }[modelOverride];
 
       document.getElementById("insTitle").textContent = t.title;
       document.getElementById("insSub").textContent = `${t.pipeline} · ${t.duration}`;
       document.getElementById("insCost").textContent = `Расход: ${t.tokens}`;
+      document.getElementById("insWhy").innerHTML = `<strong>Почему эта нейросеть:</strong> ${t.why}`;
 
       const alertEl = document.getElementById("simAlert");
       alertEl.className = `alert ${risk.level}`;
