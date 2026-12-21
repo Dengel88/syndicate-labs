@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Ledger Microservice — TypeScript · NestJS · PostgreSQL</title>
+  <style>
+    :root {
+      --bg: #090d14;
+      --surface: #111826;
+      --surface-2: #182235;
+      --border: #26344d;
+      --text: #edf3fc;
+      --muted: #8ea1bf;
+      --accent: #e0234e;
+      --blue: #3b82f6;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: radial-gradient(circle at 12% 0%, rgba(224,35,78,0.13), transparent 38%),
+                  radial-gradient(circle at 88% 8%, rgba(59,130,246,0.12), transparent 36%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px 64px;
+    }
+    .wrap { max-width: 1160px; margin: 0 auto; }
+    .top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 22px;
+    }
+    .top h1 { font-size: 20px; font-weight: 800; }
+    .stack-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border); color: #cbd5e1;
+    }
+    .pill.nest { color: #ff6b8b; border-color: rgba(224,35,78,0.45); background: rgba(224,35,78,0.12); }
+    .pill.pg { color: #60a5fa; border-color: rgba(59,130,246,0.45); background: rgba(59,130,246,0.12); }
+    .pill.ok { color: #34d399; border-color: rgba(16,185,129,0.45); background: rgba(16,185,129,0.12); }
+    .pill.warn { color: #fbbf24; border-color: rgba(245,158,11,0.45); background: rgba(245,158,11,0.12); }
+
+    .grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; margin-bottom: 18px; }
+    @media (max-width: 880px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px; margin-bottom: 18px;
+    }
+    .card h2 { font-size: 17px; margin-bottom: 6px; }
+    .muted { color: var(--muted); font-size: 13.2px; }
+
+    .wallets { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+    .wallet {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; padding: 12px;
+    }
+    .wallet .lbl { font-size: 11.5px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .wallet .bal { font-size: 22px; font-weight: 800; margin-top: 2px; font-family: Consolas, monospace; }
+    .wallet .meta { font-size: 11.5px; color: #94a3b8; }
+
+    .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 12px; }
+    @media (max-width: 560px) { .btn-grid { grid-template-columns: 1fr; } }
+    .btn {
+      background: var(--blue); color: #fff; border: none; border-radius: 10px;
+      padding: 10px 13px; font-size: 12.8px; font-weight: 700; cursor: pointer; text-align: left;
+    }
+    .btn.secondary { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+    .btn.warn { background: rgba(245,158,11,0.16); border: 1px solid rgba(245,158,11,0.45); color: #fcd34d; }
+    .btn.danger { background: rgba(224,35,78,0.16); border: 1px solid rgba(224,35,78,0.45); color: #fda4af; }
+    .btn:hover { filter: brightness(1.1); }
+
+    .log-box {
+      background: #06090f; border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px; font-family: Consolas, monospace; font-size: 12px;
+      height: 235px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px;
+    }
+    .log-line { padding: 5px 8px; border-radius: 6px; background: rgba(255,255,255,0.03); }
+    .log-line.ok { border-left: 3px solid var(--green); color: #a7f3d0; }
+    .log-line.warn { border-left: 3px solid var(--amber); color: #fde68a; }
+    .log-line.err { border-left: 3px solid var(--accent); color: #fecdd3; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 10px; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); font-family: Consolas, monospace; }
+    th { color: var(--muted); font-size: 11px; text-transform: uppercase; background: var(--surface-2); font-family: inherit; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .tab {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+      padding: 7px 13px; border-radius: 9px; font-size: 12.8px; font-weight: 700; cursor: pointer;
+    }
+    .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    pre.code {
+      background: #06090f; border: 1px solid var(--border); border-radius: 11px;
+      padding: 15px; font-family: Consolas, ui-monospace, monospace; font-size: 12.3px;
+      color: #dbeafe; overflow-x: auto; line-height: 1.55; white-space: pre;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Payment Ledger Microservice · Production Architecture Sandbox</h1>
+        <div class="muted">Double-Entry Ledger · Idempotency-Key · SELECT FOR UPDATE · Transactional Outbox · Webhook HMAC</div>
+      </div>
+      <div class="stack-pills">
+        <span class="pill nest">NestJS 11</span>
+        <span class="pill">TypeScript 5.x (strict)</span>
+        <span class="pill pg">PostgreSQL 16</span>
+        <span class="pill ok">Zero Double-Spend</span>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" style="margin-bottom:0;">
+        <h2>Интерактивный симулятор платёжного узла</h2>
+        <div class="muted">Проверьте 4 боевых сценария, на которых ломаются джуниорские реализации платёжных микросервисов:</div>
+
+        <div class="wallets">
+          <div class="wallet">
+            <div class="lbl">Merchant Account (acc_m_01)</div>
+            <div class="bal" id="balMerchant">10 000.00 RUB</div>
+            <div class="meta">PostgreSQL Row Lock: READY</div>
+          </div>
+          <div class="wallet">
+            <div class="lbl">Clearing Pool (acc_clear)</div>
+            <div class="bal" id="balClearing">0.00 RUB</div>
+            <div class="meta">Double-Entry Counterpart</div>
+          </div>
+        </div>
+
+        <div class="btn-grid">
+          <button class="btn" id="btnPay">1. POST /v1/payments (-3 500 ₽)<br><span style="font-weight:400;opacity:0.85;">Новый Idempotency-Key + Outbox</span></button>
+          <button class="btn warn" id="btnReplay">2. Сетевой ретрай (тот же Key)<br><span style="font-weight:400;opacity:0.9;">Проверка Idempotent Replay</span></button>
+          <button class="btn danger" id="btnRace">3. Race Condition (2x -8 000 ₽)<br><span style="font-weight:400;opacity:0.9;">SELECT FOR UPDATE блокировка</span></button>
+          <button class="btn secondary" id="btnWebhook">4. Outbox Worker -> Webhook<br><span style="font-weight:400;opacity:0.8;">HMAC-SHA256 + Exponential Retry</span></button>
+        </div>
+
+        <div class="log-box" id="logBox"></div>
+      </div>
+
+      <div class="card" style="margin-bottom:0;">
+        <h2>PostgreSQL Ledger &amp; Outbox (Live State)</h2>
+        <div class="muted">Каждое списание фиксируется парой записей (DEBIT + CREDIT) и событием в <code>outbox_events</code> внутри одной ACID-транзакции.</div>
+        <table>
+          <thead>
+            <tr>
+              <th>tx_id</th>
+              <th>idempotency_key</th>
+              <th>debit / credit</th>
+              <th>outbox</th>
+            </tr>
+          </thead>
+          <tbody id="ledgerBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+        <div>
+          <h2>Чистый код микросервиса (без hello-world)</h2>
+          <div class="muted">Strict TypeScript, явная изоляция транзакций, детерминированный порядок блокировки счетов (deadlock-free) и интеграционный тест</div>
+        </div>
+      </div>
+
+      <div class="tabs" id="codeTabs">
+        <button class="tab active" data-file="service">payment.service.ts (NestJS)</button>
+        <button class="tab" data-file="sql">001_ledger_outbox.sql (PostgreSQL)</button>
+        <button class="tab" data-file="test">payment.e2e-spec.ts (Race &amp; Idempotency)</button>
+      </div>
+      <pre class="code" id="codeView"></pre>
+    </div>
+  </div>
+
+  <script>
+    let merchantBal = 10000;
+    let clearingBal = 0;
+    let lastKey = null;
+    let txCounter = 100;
+    const ledger = [];
+
+    const logBox = document.getElementById("logBox");
+    function addLog(text, type = "ok") {
+      const div = document.createElement("div");
+      div.className = `log-line ${type}`;
+      const ts = new Date().toTimeString().slice(0, 8);
+      div.textContent = `[${ts}] ${text}`;
+      logBox.prepend(div);
+    }
+
+    function renderState() {
+      document.getElementById("balMerchant").textContent = merchantBal.toLocaleString("ru-RU", { minimumFractionDigits: 2 }) + " RUB";
+      document.getElementById("balClearing").textContent = clearingBal.toLocaleString("ru-RU", { minimumFractionDigits: 2 }) + " RUB";
+      const tb = document.getElementById("ledgerBody");
+      if (!ledger.length) {
+        tb.innerHTML = `<tr><td colspan="4" style="color:#8ea1bf;text-align:center;">Выполните платёж слева, чтобы увидеть ACID-записи...</td></tr>`;
+        return;
+      }
+      tb.innerHTML = ledger.slice(0, 7).map(r => `
+        <tr>
+          <td>${r.txId}</td>
+          <td>${r.key}</td>
+          <td>-${r.amount} / +${r.amount}</td>
+          <td><span class="pill ${r.outbox === "DELIVERED" ? "ok" : "warn"}">${r.outbox}</span></td>
+        </tr>
+      `).join("");
+    }
+
+    document.getElementById("btnPay").addEventListener("click", () => {
+      const amt = 3500;
+      if (merchantBal < amt) {
+        addLog(`409 CONFLICT: Insufficient funds (bal=${merchantBal}, req=${amt}). Transaction rolled back.`, "err");
+        return;
+      }
+      txCounter++;
+      const key = `idem_${txCounter}_x9a`;
+      lastKey = key;
+      merchantBal -= amt;
+      clearingBal += amt;
+      ledger.unshift({ txId: `tx_${txCounter}`, key, amount: amt, outbox: "PENDING" });
+      addLog(`201 CREATED: tx_${txCounter} (-${amt} RUB) committed with SELECT FOR UPDATE. Outbox event queued (PENDING).`, "ok");
+      renderState();
+    });
+
+    document.getElementById("btnReplay").addEventListener("click", () => {
+      if (!lastKey) {
+        addLog(`INFO: Сначала создайте хотя бы 1 платёж (кнопка 1).`, "warn");
+        return;
+      }
+      addLog(`200 OK [IDEMPOTENT REPLAY]: Key "${lastKey}" already processed -> returned cached receipt, balance untouched!`, "warn");
+    });
+
+    document.getElementById("btnRace").addEventListener("click", () => {
+      const amt = 8000;
+      addLog(`CONCURRENT BURST: 2 parallel requests for -${amt} RUB hit acc_m_01 simultaneously...`, "warn");
+      if (merchantBal >= amt) {
+        txCounter++;
+        const key = `idem_race_${txCounter}`;
+        lastKey = key;
+        merchantBal -= amt;
+        clearingBal += amt;
+        ledger.unshift({ txId: `tx_${txCounter}`, key, amount: amt, outbox: "PENDING" });
+        addLog(`Req #1 acquired FOR UPDATE lock -> COMMITTED (-${amt} RUB).`, "ok");
+        addLog(`Req #2 waited for lock -> saw updated bal=${merchantBal} -> 409 CONFLICT (zero negative balance!).`, "err");
+      } else {
+        addLog(`Both concurrent requests rejected safely (bal=${merchantBal} < ${amt}). Zero race condition.`, "err");
+      }
+      renderState();
+    });
+
+    document.getElementById("btnWebhook").addEventListener("click", () => {
+      const pending = ledger.filter(x => x.outbox === "PENDING");
+      if (!pending.length) {
+        addLog(`OUTBOX WORKER: No PENDING events in partial index (outbox_pending_idx).`, "warn");
+        return;
+      }
+      pending.forEach(p => { p.outbox = "DELIVERED"; });
+      addLog(`OUTBOX WORKER: Dispatched ${pending.length} event(s) with X-Signature: hmac-sha256=... -> 200 OK -> marked DELIVERED.`, "ok");
+      renderState();
+    });
+
+    const codeFiles = {
+      service: `import { Injectable, ConflictException } from '@nestjs/common';
+import { DataSource } from 'typeorm';
+import { createHash } from 'crypto';
+
+@Injectable()
+export class PaymentService {
+  constructor(private readonly dataSource: DataSource) {}
+
+  async createTransfer(dto: CreateTransferDto, idempotencyKey: string): Promise<TransferReceipt> {
+    const requestHash = createHash('sha256').update(JSON.stringify(dto)).digest('hex');
+
+    return this.dataSource.transaction('READ COMMITTED', async (em) => {
+      // 1. Atomic idempotency guard (UNIQUE constraint on key)
+      const existing = await em.query(
+        \`SELECT response_json, request_hash FROM idempotency_keys WHERE key = $1 FOR UPDATE\`,
+        [idempotencyKey],
+      );
+      if (existing.length > 0) {
+        if (existing[0].request_hash !== requestHash) {
+          throw new ConflictException('Idempotency-Key reused with different payload');
+        }
+        return existing[0].response_json;
+      }
+
+      // 2. Deadlock-free deterministic row lock ordering (ORDER BY id ASC)
+      const orderedIds = [dto.fromAccountId, dto.toAccountId].sort();
+      const accounts = await em.query(
+        \`SELECT id, balance_minor FROM accounts WHERE id = ANY($1) ORDER BY id ASC FOR UPDATE\`,
+        [orderedIds],
+      );
+      const fromAcc = accounts.find((a) => a.id === dto.fromAccountId);
+      if (!fromAcc || BigInt(fromAcc.balance_minor) < BigInt(dto.amountMinor)) {
+        throw new ConflictException('Insufficient funds');
+      }
+
+      // 3. Double-entry ledger + atomic balance update + transactional outbox
+      const [{ id: txId }] = await em.query(
+        \`INSERT INTO transactions (from_account, to_account, amount_minor, currency)
+         VALUES ($1, $2, $3, $4) RETURNING id\`,
+        [dto.fromAccountId, dto.toAccountId, dto.amountMinor, dto.currency],
+      );
+
+      await em.query(
+        \`UPDATE accounts SET balance_minor = balance_minor - $1 WHERE id = $2\`,
+        [dto.amountMinor, dto.fromAccountId],
+      );
+      await em.query(
+        \`UPDATE accounts SET balance_minor = balance_minor + $1 WHERE id = $2\`,
+        [dto.amountMinor, dto.toAccountId],
+      );
+
+      await em.query(
+        \`INSERT INTO outbox_events (aggregate_id, event_type, payload, status)
+         VALUES ($1, 'payment.settled', $2::jsonb, 'PENDING')\`,
+        [txId, JSON.stringify({ txId, amountMinor: dto.amountMinor, currency: dto.currency })],
+      );
+
+      const receipt = { txId, status: 'SETTLED', amountMinor: dto.amountMinor };
+      await em.query(
+        \`INSERT INTO idempotency_keys (key, request_hash, response_json) VALUES ($1, $2, $3::jsonb)\`,
+        [idempotencyKey, requestHash, JSON.stringify(receipt)],
+      );
+      return receipt;
+    });
+  }
+}`,
+      sql: `-- PostgreSQL 16: Strict money types (BIGINT minor units, no FLOAT!)
+CREATE TABLE accounts (
+  id            UUID PRIMARY KEY,
+  currency      CHAR(3) NOT NULL,
+  balance_minor BIGINT  NOT NULL CHECK (balance_minor >= 0),
+  updated_at    TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE transactions (
+  id            UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  from_account  UUID NOT NULL REFERENCES accounts(id),
+  to_account    UUID NOT NULL REFERENCES accounts(id),
+  amount_minor  BIGINT NOT NULL CHECK (amount_minor > 0),
+  currency      CHAR(3) NOT NULL,
+  created_at    TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE idempotency_keys (
+  key           VARCHAR(128) PRIMARY KEY,
+  request_hash  CHAR(64) NOT NULL,
+  response_json JSONB NOT NULL,
+  created_at    TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE outbox_events (
+  id            BIGSERIAL PRIMARY KEY,
+  aggregate_id  UUID NOT NULL,
+  event_type    VARCHAR(64) NOT NULL,
+  payload       JSONB NOT NULL,
+  status        VARCHAR(16) NOT NULL DEFAULT 'PENDING',
+  retry_count   INT NOT NULL DEFAULT 0,
+  next_retry_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  created_at    TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+-- Partial index keeps worker polling O(pending) even with 50M+ historical rows
+CREATE INDEX outbox_pending_idx
+  ON outbox_events (next_retry_at)
+  WHERE status = 'PENDING';`,
+      test: `describe('PaymentService concurrency & idempotency (e2e)', () => {
+  it('prevents double-spend under parallel requests with SELECT FOR UPDATE', async () => {
+    // Account balance = 10_000_00 (10 000.00 RUB), fire two 8_000_00 debits concurrently
+    const [r1, r2] = await Promise.allSettled([
+      service.createTransfer({ fromAccountId, toAccountId, amountMinor: 800000, currency: 'RUB' }, 'key-1'),
+      service.createTransfer({ fromAccountId, toAccountId, amountMinor: 800000, currency: 'RUB' }, 'key-2'),
+    ]);
+
+    const fulfilled = [r1, r2].filter((r) => r.status === 'fulfilled');
+    const rejected  = [r1, r2].filter((r) => r.status === 'rejected');
+
+    expect(fulfilled).toHaveLength(1);
+    expect(rejected).toHaveLength(1);
+    expect(await getBalance(fromAccountId)).toBe(200000n);
+  });
+
+  it('replays identical receipt on network retry without second debit', async () => {
+    const first  = await service.createTransfer(dto, 'same-key-42');
+    const second = await service.createTransfer(dto, 'same-key-42');
+    expect(second.txId).toBe(first.txId);
+  });
+});`
+    };
+
+    const codeView = document.getElementById("codeView");
+    function setFile(f) {
+      codeView.textContent = codeFiles[f];
+      document.querySelectorAll("#codeTabs .tab").forEach(b => b.classList.toggle("active", b.dataset.file === f));
+    }
+    document.getElementById("codeTabs").addEventListener("click", e => {
+      const b = e.target.closest(".tab");
+      if (b) setFile(b.dataset.file);
+    });
+
+    addLog("READY: Payment Ledger Microservice sandbox initialized (PostgreSQL ACID mode).", "ok");
+    renderState();
+    setFile("service");
+  </script>
+</body>
+</html>
