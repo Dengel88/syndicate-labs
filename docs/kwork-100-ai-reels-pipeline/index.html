@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Reels Factory — Конвейер 100 вертикальных AI-роликов в месяц</title>
+  <style>
+    :root {
+      --bg: #0a0c12;
+      --surface: #121622;
+      --surface-2: #1a2032;
+      --border: #283148;
+      --text: #f0f4fa;
+      --muted: #93a1ba;
+      --accent: #6366f1;
+      --cyan: #06b6d4;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: radial-gradient(circle at 12% 0%, rgba(99,102,241,0.16), transparent 40%),
+                  radial-gradient(circle at 88% 10%, rgba(6,182,212,0.12), transparent 36%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 26px 16px 64px;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 24px;
+    }
+    .top h1 { font-size: 21px; font-weight: 800; }
+    .badge {
+      font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px;
+      background: rgba(16,185,129,0.14); color: #34d399; border: 1px solid rgba(16,185,129,0.35);
+    }
+    .grid-2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; margin-bottom: 20px; }
+    @media (max-width: 840px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; margin-bottom: 18px;
+    }
+    .card h2 { font-size: 22px; line-height: 1.25; margin-bottom: 10px; }
+    .card h3 { font-size: 16px; margin-bottom: 10px; }
+    .muted { color: var(--muted); font-size: 14px; }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px; }
+    @media (max-width: 560px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+    .kpi {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px;
+    }
+    .kpi .v { font-size: 20px; font-weight: 800; }
+    .kpi .l { font-size: 11.5px; color: var(--muted); }
+
+    .pipe { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 12px; }
+    @media (max-width: 860px) { .pipe { grid-template-columns: 1fr; } }
+    .step {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 13px;
+    }
+    .step .n {
+      display: inline-block; font-size: 11px; font-weight: 800; color: #a5b4fc;
+      background: rgba(99,102,241,0.18); padding: 2px 8px; border-radius: 6px; margin-bottom: 6px;
+    }
+    .step strong { display: block; font-size: 13.5px; margin-bottom: 4px; }
+    .step span { font-size: 12px; color: var(--muted); }
+
+    .calc-grid { display: grid; gap: 12px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+    select, input[type="range"] {
+      width: 100%; background: var(--bg); color: #fff; border: 1px solid var(--border);
+      border-radius: 9px; padding: 9px 11px; font-size: 13.5px;
+    }
+    .result-box {
+      background: linear-gradient(135deg, rgba(99,102,241,0.16), rgba(6,182,212,0.12));
+      border: 1px solid rgba(99,102,241,0.4); border-radius: 12px; padding: 15px; margin-top: 10px;
+    }
+    .res-row { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 6px; }
+    .res-row strong { font-size: 16px; color: #fff; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 9px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 11.5px; text-transform: uppercase; background: var(--surface-2); }
+    .pill {
+      display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px;
+      background: var(--surface-2); border: 1px solid var(--border); color: #cbd5e1;
+    }
+    .pill.ok { color: #34d399; border-color: rgba(16,185,129,0.4); background: rgba(16,185,129,0.12); }
+    .pill.run { color: #fbbf24; border-color: rgba(245,158,11,0.4); background: rgba(245,158,11,0.12); }
+    .stages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 820px) { .stages { grid-template-columns: 1fr; } }
+    .st-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 15px; }
+    .st-card .tag { font-size: 11.5px; font-weight: 800; color: var(--cyan); margin-bottom: 5px; }
+    .st-card h4 { font-size: 15px; margin-bottom: 5px; }
+    .st-card p { font-size: 12.8px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>AI Reels Factory · Конвейер 100 роликов / месяц</h1>
+        <div class="muted">Поточный AI-видеопродакшен 9:16 по вашим референсам: новый визуал + новая озвучка/музыка + ваш логотип</div>
+      </div>
+      <div class="badge">3-4 готовых ролика каждый день</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" style="margin-bottom:0;">
+        <h2>Почему 100 роликов в месяц нельзя делать "руками в браузере"</h2>
+        <p class="muted">
+          На 15-20 ролике одиночный фрилансер сгорает: плывет качество, слетают сроки, логотип прыгает, звук разной громкости.
+          Мы работаем через собственный студийный конвейер: выделенный GPU-кластер (FLUX 3 Klein, Wan 3.0, LTX-2.5, MiniMax H3) +
+          топовые облачные модели (Kling 3.0, Seedance 2.5, Veo 3.1) + кодовый пакетный монтаж с авто-брендированием и контролем качества.
+        </p>
+        <div class="kpis">
+          <div class="kpi"><div class="v">100 шт.</div><div class="l">Объем в месяц</div></div>
+          <div class="kpi"><div class="v">1 800 ₽</div><div class="l">Средняя цена ролика</div></div>
+          <div class="kpi"><div class="v">9:16</div><div class="l">15-60 сек · 1080p</div></div>
+          <div class="kpi"><div class="v">-14 LUFS</div><div class="l">Единый стандарт звука</div></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:0;">
+        <h3>Калькулятор пакета и темпа сдачи</h3>
+        <div class="calc-grid">
+          <div>
+            <label for="volRange">Объем роликов в месяц: <strong id="volVal">100</strong> шт.</label>
+            <input id="volRange" type="range" min="20" max="150" step="10" value="100" />
+          </div>
+          <div>
+            <label for="tierSelect">Формат и хронометраж</label>
+            <select id="tierSelect">
+              <option value="1800">Микс 15-60 сек (рекомендуемый стандарт — 1 800 ₽/шт)</option>
+              <option value="1500">Короткие 15-25 сек (динамичный ремейк — 1 500 ₽/шт)</option>
+              <option value="2000">Сложные 45-60 сек (многосцен + липсинк — 2 000 ₽/шт)</option>
+            </select>
+          </div>
+          <div class="result-box">
+            <div class="res-row"><span>Итого за месяц:</span><strong id="totalPrice">180 000 ₽</strong></div>
+            <div class="res-row"><span>Средний темп выдачи:</span><strong id="dailyRate">3.3 ролика / день</strong></div>
+            <div class="res-row"><span>Сдача пачками:</span><span>Каждые 3 дня по 10 роликов</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>5-этапный конвейер производства каждого ролика</h3>
+      <div class="pipe">
+        <div class="step">
+          <div class="n">01 · РАЗБОР</div>
+          <strong>Деконструкция примера</strong>
+          <span>Снимаем хук, темпоритм, длину сцен и идею исходного ролика.</span>
+        </div>
+        <div class="step">
+          <div class="n">02 · АУДИО</div>
+          <strong>Новая озвучка + музыка</strong>
+          <span>Меняем формулировки с сохранением идеи, подбираем новый голос и чистую музыку без АП.</span>
+        </div>
+        <div class="step">
+          <div class="n">03 · ВИЗУАЛ</div>
+          <strong>Уникальный AI-видеоряд</strong>
+          <span>Генерируем свежую картинку (Kling 3.0 / Seedance 2.5 / Veo 3.1 / Wan 3.0) без 1-в-1 копирования.</span>
+        </div>
+        <div class="step">
+          <div class="n">04 · МОНТАЖ</div>
+          <strong>Сборка + логотип</strong>
+          <span>Кодовая сборка 9:16, субтитры, ваш логотип в единой позиции и нормализация звука -14 LUFS.</span>
+        </div>
+        <div class="step">
+          <div class="n">05 · QC</div>
+          <strong>Проверка глазами</strong>
+          <span>Отсматриваем каждый файл до сдачи: никаких лишних пальцев, артефактов и рассинхрона.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Пример прозрачного трекера сдачи (батч #01 · 10 роликов)</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Идея референса</th>
+              <th>Хрон</th>
+              <th>Стек генерации</th>
+              <th>Озвучка / Лого</th>
+              <th>Статус</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>#001</td><td>Вирусный факт + контраст "до/после"</td><td>24 сек</td><td>FLUX 3 + Kling 3.0</td><td>Новый голос (М) + Logo intro/outro</td><td><span class="pill ok">Готов к публикации</span></td></tr>
+            <tr><td>#002</td><td>Динамичный сторителлинг (5 сцен)</td><td>42 сек</td><td>Seedance 2.5 Multi-shot</td><td>Новый голос (Ж) + Suno v6</td><td><span class="pill ok">Готов к публикации</span></td></tr>
+            <tr><td>#003</td><td>Эмоциональная реакция + титры</td><td>18 сек</td><td>Veo 3.1 Audio-Native</td><td>Нативный звук + Logo bug</td><td><span class="pill ok">Готов к публикации</span></td></tr>
+            <tr><td>#004</td><td>Стилизованная метафора (3D/винил)</td><td>35 сек</td><td>Wan 3.0 + LTX-2.5</td><td>Новый голос + SFX + Logo</td><td><span class="pill run">На QC-проверке</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Безопасный старт на Kwork (3 этапа без риска для бюджета)</h3>
+      <div class="stages">
+        <div class="st-card">
+          <div class="tag">ЭТАП 1 · 36 000 ₽ · 6 ДНЕЙ</div>
+          <h4>20 пилотных роликов</h4>
+          <p>Калибруем стиль переработки примеров, утверждаем голоса, темп субтитров и интеграцию логотипа.</p>
+        </div>
+        <div class="st-card">
+          <div class="tag">ЭТАП 2 · 72 000 ₽ · 12 ДНЕЙ</div>
+          <h4>40 роликов в потоке</h4>
+          <p>Выходим на стабильный ритм 3-4 ролика в день, сдаем готовые пачки по 10 штук каждые 3 дня.</p>
+        </div>
+        <div class="st-card">
+          <div class="tag">ЭТАП 3 · 72 000 ₽ · 12 ДНЕЙ</div>
+          <h4>Финальные 40 роликов</h4>
+          <p>Закрываем объем 100 роликов за месяц и фиксируем комфортный график на следующий месяц.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const volRange = document.getElementById("volRange");
+    const tierSelect = document.getElementById("tierSelect");
+    function updateCalc() {
+      const vol = Number(volRange.value);
+      const rate = Number(tierSelect.value);
+      document.getElementById("volVal").textContent = vol;
+      document.getElementById("totalPrice").textContent = (vol * rate).toLocaleString("ru-RU") + " ₽";
+      document.getElementById("dailyRate").textContent = (vol / 30).toFixed(1) + " ролика / день";
+    }
+    volRange.addEventListener("input", updateCalc);
+    tierSelect.addEventListener("change", updateCalc);
+    updateCalc();
+  </script>
+</body>
+</html>
