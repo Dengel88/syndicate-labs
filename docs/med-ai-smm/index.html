@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedEdu AI-SMM &amp; Video OS — Прототип контент-системы для платформы для врачей</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">M+</div>
+        <div>
+          <div class="brand-title">MedEdu AI-SMM &amp; Video OS</div>
+          <div class="brand-sub">Ярослав Цюк · AI Video Creator &amp; SMM Lead (full-time, Telegram · VK · MAX)</div>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <span class="pill pill-teal"><span class="dot-live"></span> Прототип под вакансию готов</span>
+        <span class="pill pill-navy">Лауреат Премии креативных индустрий 2026</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Демонстрация подхода · 150 000 ₽/мес · Удалённо, полная занятость</div>
+        <h1>Контент-система для врачей: <span>TG, VK, MAX и динамичные AI-видео</span> без галлюцинаций</h1>
+        <p>
+          Показываю, как выстрою регулярный поток материалов для врачебной аудитории:
+          одна выверенная тема без копипаста раскладывается на 4 формата, короткие ролики 9:16
+          собираются по прозрачному AI-конвейеру, а любой медицинский тезис проходит короткий
+          60-секундный фактчек вашей редакции до публикации.
+        </p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-val">4 формата</div>
+          <div class="stat-label">Telegram · VK · MAX · AI-видео 9:16</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">60 сек</div>
+          <div class="stat-label">на согласование фактов с медредакцией</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">308K / 107K</div>
+          <div class="stat-label">органика в кейсах (видео / статья)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">100% фокус</div>
+          <div class="stat-label">выделенный специалист, не агентство на 10 задач</div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="Разделы прототипа">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="plan">1. Контент-план (30 дней)</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="adapter">2. Адаптер 1 → 4</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="studio">3. Студия AI-видео (9:16)</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="factcheck">4. Фактчек редакции &amp; Промпты</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="analytics">5. Аналитика &amp; Кейсы</button>
+    </nav>
+
+    <!-- TAB 1: CONTENT PLAN -->
+    <section id="tab-plan" class="tab-panel active" role="tabpanel">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Контент-матрица на 30 дней для врачебной платформы</h2>
+          <p class="section-sub">Каждая единица контента работает на конкретную метрику: дочитывания, сохранения между сменами, репосты коллегам или переход на курс. Темы — демонстрационный срез под формат платформы.</p>
+        </div>
+        <div class="filter-group" id="platform-filters">
+          <button class="chip active" data-filter="all">Все (16)</button>
+          <button class="chip" data-filter="Telegram">Telegram</button>
+          <button class="chip" data-filter="VK">VK</button>
+          <button class="chip" data-filter="MAX">MAX</button>
+          <button class="chip" data-filter="AI-видео 9:16">AI-видео 9:16</button>
+        </div>
+      </div>
+      <div class="grid-2" id="content-plan-grid"></div>
+    </section>
+
+    <!-- TAB 2: ADAPTER 1 -> 4 -->
+    <section id="tab-adapter" class="tab-panel" role="tabpanel">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Адаптер: 1 медицинская тема → 4 нативных формата без копипаста</h2>
+          <p class="section-sub">Выберите тему ниже и посмотрите, как один проверенный инсайт переупаковывается под привычки врачей в Telegram, VK, MAX и коротком вертикальном видео.</p>
+        </div>
+      </div>
+
+      <div class="card preset-card">
+        <div class="preset-label">Выберите тему для адаптации:</div>
+        <div class="repurposer-controls" id="repurpose-presets"></div>
+        <div class="adapter-meta-note" id="adapter-note"></div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 16px;">
+        <article class="card output-card">
+          <div class="card-meta">
+            <span class="badge badge-tg">Telegram</span>
+            <span class="badge badge-soft">Экспертный разбор + опрос</span>
+          </div>
+          <div class="repurpose-output" id="out-tg"></div>
+        </article>
+        <article class="card output-card">
+          <div class="card-meta">
+            <span class="badge badge-vk">VK</span>
+            <span class="badge badge-soft">Карусель 5 слайдов для сохранений</span>
+          </div>
+          <div class="repurpose-output" id="out-vk"></div>
+        </article>
+        <article class="card output-card">
+          <div class="card-meta">
+            <span class="badge badge-max">MAX</span>
+            <span class="badge badge-soft">Короткий дайджест между приёмами</span>
+          </div>
+          <div class="repurpose-output" id="out-max"></div>
+        </article>
+        <article class="card output-card">
+          <div class="card-meta">
+            <span class="badge badge-video">AI-видео 9:16</span>
+            <span class="badge badge-soft">Раскадровка 35–40 сек</span>
+          </div>
+          <div class="repurpose-output" id="out-video"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 3: AI VIDEO STUDIO -->
+    <section id="tab-studio" class="tab-panel" role="tabpanel">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Студия коротких AI-видео (9:16)</h2>
+          <p class="section-sub">Интерактивный симулятор раскадровки: выберите концепт и кликайте по таймлайну, чтобы увидеть логику кадра, озвучки, субтитров и точки контроля медредакции.</p>
+        </div>
+      </div>
+
+      <div class="concept-switcher" id="video-concept-switcher"></div>
+
+      <div class="studio-layout">
+        <div class="phone-wrap">
+          <div class="phone-frame" id="phone-preview">
+            <div class="phone-notch"></div>
+            <div class="phone-top-meta">
+              <span class="phone-pill" id="phone-tag">Кейс · 40 сек</span>
+              <span class="phone-fact-pill" id="phone-fact">На фактчеке</span>
+            </div>
+            <div class="phone-visual" id="phone-visual">
+              <div class="phone-visual-badge" id="phone-style-badge">AI Visual · Kling 3.0</div>
+              <div class="phone-visual-title" id="phone-scene-title"></div>
+              <div class="phone-visual-desc" id="phone-scene-visual"></div>
+            </div>
+            <div class="phone-caption-box">
+              <div class="phone-caption-text" id="phone-caption"></div>
+            </div>
+            <div class="phone-progress-bar">
+              <div class="phone-progress-fill" id="phone-progress-fill"></div>
+            </div>
+            <div class="phone-bottom-ui">
+              <span id="phone-timecode">00:00 – 00:03</span>
+              <span>9:16 · 1080×1920 · −14 LUFS</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="studio-controls">
+          <div class="card">
+            <div class="card-meta">
+              <span class="badge badge-video" id="studio-concept-label"></span>
+              <span class="badge badge-soft" id="studio-duration-label"></span>
+            </div>
+            <h3 class="studio-title" id="studio-concept-title"></h3>
+            <p class="studio-hook" id="studio-concept-hook"></p>
+
+            <div class="timeline-label">Таймлайн сцен (кликните для просмотра):</div>
+            <div class="scene-timeline" id="scene-timeline"></div>
+
+            <div class="scene-details" id="scene-details">
+              <div class="detail-block">
+                <div class="detail-key">Визуал / промпт-ориентир</div>
+                <div class="detail-val" id="detail-visual"></div>
+              </div>
+              <div class="detail-block">
+                <div class="detail-key">Текст озвучки</div>
+                <div class="detail-val detail-voice" id="detail-voice"></div>
+              </div>
+              <div class="detail-block">
+                <div class="detail-key">Титр / текст на экране</div>
+                <div class="detail-val" id="detail-caption"></div>
+              </div>
+              <div class="detail-block">
+                <div class="detail-key">Точка проверки медредакцией</div>
+                <div class="detail-val detail-fact" id="detail-fact"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top: 16px;">
+            <h3 class="sub-heading">5 шагов продакшена (идея → публикация)</h3>
+            <div class="pipeline-list">
+              <div class="pipe-step">
+                <span class="pipe-num">01</span>
+                <div>
+                  <strong>Идея и хук</strong>
+                  <p>Отбор темы из клинреков, новостей исследований или частых вопросов врачей.</p>
+                </div>
+              </div>
+              <div class="pipe-step">
+                <span class="pipe-num">02</span>
+                <div>
+                  <strong>Сценарий + фактчек медредакции</strong>
+                  <p>Компактная карточка утверждения (тезис, формулировка озвучки, источник) — 60 секунд времени редактора.</p>
+                </div>
+              </div>
+              <div class="pipe-step">
+                <span class="pipe-num">03</span>
+                <div>
+                  <strong>AI-визуал</strong>
+                  <p>Kling 3.0 / Veo 3.1 / Higgsfield / Seedance: макро-механизмы, сцены приёма, инфографика без «пластика» и анатомических ошибок.</p>
+                </div>
+              </div>
+              <div class="pipe-step">
+                <span class="pipe-num">04</span>
+                <div>
+                  <strong>Озвучка и саунд</strong>
+                  <p>Дикторская подача без интонаций робота, сведение −14 LUFS для комфортного просмотра с телефона.</p>
+                </div>
+              </div>
+              <div class="pipe-step">
+                <span class="pipe-num">05</span>
+                <div>
+                  <strong>Монтаж и титры</strong>
+                  <p>Сборка в HyperFrames: ритм смен планов, читаемые субтитры для просмотра без звука, адаптация под TG, VK Клипы и MAX.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: FACTCHECK & PROMPTS -->
+    <section id="tab-factcheck" class="tab-panel" role="tabpanel">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Фактчек медредакции за 60 секунд и рабочие промпты</h2>
+          <p class="section-sub">Главный риск ИИ в медицине — уверенная выдумка фактов. Поэтому нейросеть никогда не публикует сама: сначала — короткая карточка на согласование редактору.</p>
+        </div>
+      </div>
+
+      <div class="card factcheck-simulator" id="factcheck-card">
+        <div class="fc-header">
+          <div>
+            <span class="badge badge-teal">Симулятор карточки согласования</span>
+            <span class="fc-id">DRAFT #ME-014 · AI-видео + TG + MAX</span>
+          </div>
+          <span class="status-pill status-review" id="fc-status-pill">Ожидает проверки</span>
+        </div>
+
+        <div class="fc-grid">
+          <div class="fc-item">
+            <div class="fc-label">Тезис выпуска</div>
+            <div class="fc-value">Алгоритм контроля при подозрении на вторичную причину гипертонии у молодого пациента: когда не ограничиваться стандартной схемой и направить на дообследование.</div>
+          </div>
+          <div class="fc-item">
+            <div class="fc-label">Источник / ориентир для редакции</div>
+            <div class="fc-value">Актуальные клинические рекомендации (заполняется ссылкой на раздел/таблицу конкретной редакции перед отправкой в чат).</div>
+          </div>
+          <div class="fc-item">
+            <div class="fc-label">Точная фраза для озвучки (сцена 00:15–00:30)</div>
+            <div class="fc-value">«Если целевые цифры не достигаются на комбинированной терапии в адекватных дозах, проверяем приверженность и исключаем вторичные причины по чек-листу рекомендаций — а не просто добавляем четвёртый препарат вслепую».</div>
+          </div>
+          <div class="fc-item">
+            <div class="fc-label">Визуальная подсказка (экран)</div>
+            <div class="fc-value">Минималистичная схема 3 шагов без выдуманных дозировок и без изображения торговых марок препаратов. Дисклеймер: «Материал для медицинских специалистов».</div>
+          </div>
+        </div>
+
+        <div class="fc-actions">
+          <button class="btn btn-primary" id="fc-approve-btn" type="button">Утвердить в продакшен</button>
+          <button class="btn btn-amber" id="fc-clarify-btn" type="button">Уточнить термин</button>
+          <button class="btn btn-ghost" id="fc-reset-btn" type="button">Сбросить статус</button>
+        </div>
+        <div class="fc-feedback" id="fc-feedback">
+          Нажмите любую кнопку, чтобы посмотреть, как карточка фиксирует решение и двигает ролик дальше по конвейеру.
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top: 28px;">
+        <div>
+          <h2 class="section-title">Библиотека системных промптов</h2>
+          <p class="section-sub">Готовые рабочие инструкции для ускорения черновиков, адаптации и очистки текста от «нейрослопа». Нажмите «Скопировать», чтобы забрать любой промпт.</p>
+        </div>
+      </div>
+      <div class="grid-2" id="prompts-grid"></div>
+    </section>
+
+    <!-- TAB 5: ANALYTICS & PORTFOLIO -->
+    <section id="tab-analytics" class="tab-panel" role="tabpanel">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Модель KPI и тестирование гипотез</h2>
+          <p class="section-sub">Ориентировочная модель дашборда (макет для планирования спринтов, не фактическая статистика прошлого медпроекта). Переключите месяц, чтобы увидеть логику роста от тестов к масштабированию.</p>
+        </div>
+        <div class="toggle-group" role="group" aria-label="Выбор месяца">
+          <button class="chip active" data-month="m1">Месяц 1: База и тесты форматов</button>
+          <button class="chip" data-month="m2">Месяц 2: Масштабирование хитов</button>
+        </div>
+      </div>
+
+      <div class="kpi-summary-grid" id="kpi-summary-grid"></div>
+
+      <div class="card table-card" style="margin-top: 16px;">
+        <div class="table-wrap">
+          <table class="metrics-table">
+            <thead>
+              <tr>
+                <th>Канал</th>
+                <th>Выпусков</th>
+                <th>Охват</th>
+                <th>ER</th>
+                <th>Удержание 3 сек</th>
+                <th>Сохранения / репосты</th>
+                <th>Переходы на платформу</th>
+                <th>Статус гипотезы</th>
+              </tr>
+            </thead>
+            <tbody id="analytics-tbody"></tbody>
+          </table>
+        </div>
+        <p class="table-note" id="analytics-note"></p>
+      </div>
+
+      <div class="section-head" style="margin-top: 28px;">
+        <div>
+          <h2 class="section-title">Реальные кейсы и портфолио (Ярослав Цюк)</h2>
+          <p class="section-sub">Живые ссылки на AI-видео, образовательный сторителлинг, тексты и сообщества с подтверждённой органикой.</p>
+        </div>
+      </div>
+
+      <div class="grid-2" id="portfolio-grid"></div>
+    </section>
+
+    <footer class="footer">
+      <div>
+        <strong>Ярослав Цюк</strong> · AI Video Creator &amp; SMM Lead · Лауреат Премии креативных индустрий 2026
+      </div>
+      <div>
+        Формат: удалённо, полная занятость · 150 000 ₽/мес на руки · оформление обсуждается (ИП НПД / любой удобный вариант)
+      </div>
+    </footer>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
