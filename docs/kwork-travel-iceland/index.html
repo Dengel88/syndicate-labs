@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Туры в Исландию 2027: огонь, лёд и северное сияние | Северный маршрут</title>
+  <meta name="description" content="Интерактивный подбор туров в Исландию: календарь северного сияния по месяцам, карта Кольцевой дороги #1, калькулятор стоимости недели, квиз и конструктор открытки из Рейкьявика." />
+  <meta name="theme-color" content="#0e171f" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TouristTrip",
+    "name": "Туры в Исландию: огонь, лёд и северное сияние",
+    "description": "Индивидуальные и мини-групповые туры по Кольцевой дороге #1 в Исландии: ледники, чёрные пляжи, геотермальные лагуны и охота за северным сиянием.",
+    "touristType": ["Индивидуальные путешественники", "Пары", "Семьи", "Фотографы"],
+    "offers": {
+      "@type": "Offer",
+      "price": "158400",
+      "priceCurrency": "RUB",
+      "availability": "https://schema.org/InStock"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Нужна ли виза гражданам РФ и как её оформить?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Да, требуется действующий шенген. Помогаем подготовить маршрутный лист, страховку и бронирования под подачу в визовый центр за 4-6 недель до вылета."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Реально ли увидеть северное сияние с первой поездки?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "С ноября по март при 5 и более ночах вне городской засветки шанс увидеть сияние при прогнозе KP 3-5 превышает 80%."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Что входит в стоимость тура в Исландию?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Отели или гестхаусы с завтраками, транспорт по маршруту, сопровождение гида, парковки и медицинская страховка. Перелёт и личные активности считаются отдельно."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Северный маршрут — Исландия">
+        <span class="brand-mark">IS</span>
+        <span>Северный маршрут · Исландия</span>
+      </a>
+      <nav class="main-nav" aria-label="Разделы страницы">
+        <a href="#seasons">Сезоны</a>
+        <a href="#map">Карта #1</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#quiz">Квиз</a>
+        <a href="#postcard">Открытка</a>
+        <a href="#tours">Цены</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="header-actions">
+        <a href="#lead-form" class="btn btn--primary btn--sm">Подобрать тур</a>
+        <button class="burger" id="burger-btn" type="button" aria-label="Открыть меню" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Мобильное меню">
+    <a href="#seasons">Сезоны и сияние</a>
+    <a href="#map">Карта дороги #1</a>
+    <a href="#calculator">Калькулятор недели</a>
+    <a href="#quiz">Квиз по стихии</a>
+    <a href="#postcard">Открытка из Рейкьявика</a>
+    <a href="#tours">Готовые туры и цены</a>
+    <a href="#reviews">Отзывы</a>
+    <a href="#faq">Частые вопросы</a>
+    <a href="#lead-form" class="btn btn--primary" style="margin-top:16px;">Подобрать тур</a>
+  </nav>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <img src="assets/hero-iceland.jpg" alt="Водопад Скоугафосс и базальтовые скалы Исландии под зелёным северным сиянием" class="hero-bg" width="1344" height="756" fetchpriority="high" />
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <div class="hero-pill">
+          <span class="hero-dot" aria-hidden="true"></span>
+          Интерактивный гид по маршруту · 64°08′ с. ш.
+        </div>
+        <h1>Туры в Исландию:<br />огонь, лёд и северное сияние</h1>
+        <p class="hero-lead">
+          Дымящиеся лагуны, чёрный базальтовый песок и трасса №1 вокруг острова. Соберите свой месяц, точки на карте и точную смету ещё до разговора с менеджером.
+        </p>
+        <div class="hero-price-row">
+          <a href="#calculator" class="btn btn--primary">Собрать свою неделю</a>
+          <a href="#seasons" class="btn btn--ghost-light">Поймать сезон</a>
+          <div class="hero-price">от <strong>168 400 ₽</strong> · 7 дней</div>
+        </div>
+        <div class="hero-facts">
+          <div class="hero-fact">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
+            Без визового квеста — помогаем со шенгеном
+          </div>
+          <div class="hero-fact">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
+            Мини-группы до 8 чел. или автодом 4×4
+          </div>
+          <div class="hero-fact">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
+            Оплата этапами (20% на старт)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Seasons Calendar -->
+    <section class="section" id="seasons">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">01 · Календарь погоды и света</span>
+          <h2>Когда ехать: сияние, световой день и дороги</h2>
+          <p>В Исландии месяц решает всё: в декабре солнце касается горизонта на 4,5 часа, а в июне можно снимать водопады в половине первого ночи. Переключайте месяцы ниже.</p>
+        </div>
+
+        <div class="season-panel">
+          <div class="season-sky" id="season-sky">
+            <div class="season-sky-meta">
+              <div class="season-sky-mood" id="season-mood">Весеннее равноденствие и аврора</div>
+              <h3 id="season-title">Март в Исландии</h3>
+              <p class="season-sky-tip" id="season-tip"></p>
+            </div>
+            <div class="season-price-box">
+              <span>Ориентир за 7 дней</span>
+              <strong id="season-price">168 400 ₽</strong>
+            </div>
+          </div>
+
+          <div class="season-controls">
+            <div class="month-tabs" id="month-tabs" role="tablist" aria-label="Выбор месяца поездки"></div>
+            <div class="range-wrap">
+              <label for="season-range">Перемотать год:</label>
+              <input type="range" id="season-range" class="styled-range" min="0" max="11" step="1" value="2" aria-label="Слайдер выбора месяца" />
+            </div>
+          </div>
+
+          <div class="season-metrics">
+            <div class="metric-card">
+              <span class="metric-label">Световой день</span>
+              <span class="metric-value" id="metric-daylight">12 ч</span>
+              <div class="metric-bar"><div class="metric-bar-fill metric-bar-fill--sun" id="bar-daylight" style="width:57%"></div></div>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Шанс сияния</span>
+              <span class="metric-value" id="metric-aurora">Высокий (KP 3-5)</span>
+              <div class="metric-bar"><div class="metric-bar-fill" id="bar-aurora" style="width:76%"></div></div>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Температура</span>
+              <span class="metric-value" id="metric-temp">-1…+3 °C</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Дороги F-roads</span>
+              <span class="metric-value" id="metric-roads">Закрыты</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Киты и тупики</span>
+              <span class="metric-value" id="metric-wildlife">Возвращение птиц</span>
+            </div>
+          </div>
+
+          <div class="season-foot">
+            <div class="season-status-pill" id="season-sync-note">Выбранный месяц синхронизируется с калькулятором и анкетой.</div>
+            <button type="button" class="btn btn--teal btn--sm" id="fix-season-btn">Зафиксировать этот месяц в анкете</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Ring Road Map -->
+    <section class="section section--alt" id="map">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">02 · География маршрута</span>
+          <h2>Кольцевая дорога #1: соберите свои точки острова</h2>
+          <p>Нажмите на любой пин на карте Исландии, чтобы посмотреть локацию, сезон и совет гида. Добавляйте места в маршрут — они автоматически попадут в заявку.</p>
+        </div>
+
+        <div class="map-grid">
+          <div class="map-stage">
+            <div class="map-stage-top">
+              <span>ИНТЕРАКТИВНАЯ КАРТА · ТРАССА №1 (1 332 КМ)</span>
+              <span class="map-route-count" id="route-count-pill">В маршруте: 2 точки</span>
+            </div>
+
+            <div class="iceland-svg-wrap">
+              <svg class="iceland-svg" viewBox="0 0 520 350" role="img" aria-label="Интерактивная карта Исландии с шестью точками Кольцевой дороги">
+                <defs>
+                  <linearGradient id="islandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#294652" />
+                    <stop offset="55%" stop-color="#1e3640" />
+                    <stop offset="100%" stop-color="#192d36" />
+                  </linearGradient>
+                  <linearGradient id="glacierGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#d7eef2" stop-opacity="0.45" />
+                    <stop offset="100%" stop-color="#8ec7d1" stop-opacity="0.22" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Ocean subtle grid lines -->
+                <g stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="4 6">
+                  <line x1="20" y1="88" x2="500" y2="88" />
+                  <line x1="20" y1="176" x2="500" y2="176" />
+                  <line x1="20" y1="264" x2="500" y2="264" />
+                </g>
+
+                <!-- Iceland coastline silhouette (stylized editorial map) -->
+                <path
+                  d="M72 78 L98 62 L134 68 L146 88 L130 106 L160 112 L176 86 L212 72 L252 84 L298 66 L342 74 L388 60 L432 76 L466 102 L476 138 L458 164 L468 188 L442 214 L414 238 L374 260 L328 280 L282 294 L236 302 L192 290 L150 270 L114 256 L84 242 L94 222 L126 218 L112 198 L70 184 L86 164 L132 162 L148 142 L116 130 L76 122 L62 100 Z"
+                  fill="url(#islandGrad)"
+                  stroke="rgba(167, 232, 224, 0.4)"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+
+                <!-- Major glaciers (Vatnajökull, Langjökull, Hofsjökull) -->
+                <ellipse cx="356" cy="218" rx="44" ry="26" transform="rotate(-10 356 218)" fill="url(#glacierGrad)" />
+                <ellipse cx="212" cy="176" rx="26" ry="15" transform="rotate(-24 212 176)" fill="url(#glacierGrad)" />
+                <ellipse cx="268" cy="166" rx="21" ry="15" fill="url(#glacierGrad)" />
+
+                <!-- Ring Road #1 dashed loop -->
+                <path
+                  d="M138 238 C162 232, 184 228, 204 222 C216 250, 226 276, 248 294 C294 288, 336 274, 368 256 C418 228, 444 196, 446 154 C446 122, 412 108, 374 120 C316 112, 260 118, 210 132 C170 144, 152 186, 138 238 Z"
+                  fill="none"
+                  stroke="#7ee8c7"
+                  stroke-width="2.4"
+                  stroke-dasharray="6 5"
+                  opacity="0.8"
+                />
+                <!-- Spur to Westfjords -->
+                <path
+                  d="M178 156 C158 134, 136 112, 112 92"
+                  fill="none"
+                  stroke="#7ee8c7"
+                  stroke-width="1.8"
+                  stroke-dasharray="4 4"
+                  opacity="0.65"
+                />
+
+                <text x="356" y="222" text-anchor="middle" fill="#b7dde4" font-size="9" font-weight="700" letter-spacing="0.08em" opacity="0.72">ВАТНАЙЁКЮДЛЬ</text>
+
+                <!-- Dynamic Pins Group -->
+                <g id="map-pins-layer"></g>
+              </svg>
+            </div>
+
+            <div class="map-pills-mobile" id="map-chips"></div>
+          </div>
+
+          <article class="spot-card" id="spot-card" aria-live="polite">
+            <div class="spot-photo-wrap">
+              <img id="spot-img" src="assets/card-lagoon.jpg" alt="Голубая лагуна Исландии" loading="lazy" width="900" height="675" />
+              <span class="spot-region-tag" id="spot-region">Юго-Запад · п-ов Рейкьянес</span>
+            </div>
+            <div class="spot-body">
+              <h3 id="spot-title">Рейкьявик и лагуна</h3>
+              <p id="spot-summary"></p>
+              <div class="spot-meta-row">
+                <div class="spot-meta">
+                  <span>Удалённость</span>
+                  <strong id="spot-distance"></strong>
+                </div>
+                <div class="spot-meta">
+                  <span>Лучший сезон</span>
+                  <strong id="spot-season"></strong>
+                </div>
+              </div>
+              <div class="spot-tip" id="spot-tip"></div>
+              <div class="spot-actions">
+                <button type="button" class="btn btn--teal btn--sm" id="toggle-spot-btn">+ Добавить в мой маршрут</button>
+                <a href="#lead-form" class="btn btn--outline btn--sm">Перейти к заявке</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="selected-route-bar">
+          <div class="selected-route-list" id="selected-route-list"></div>
+          <a href="#calculator" class="btn btn--outline btn--sm">Рассчитать смету →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Week Cost Calculator -->
+    <section class="section" id="calculator">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">03 · Прозрачный бюджет</span>
+          <h2>Сколько стоит неделя в Исландии?</h2>
+          <p>Никаких «цен по запросу». Подвигайте длительность, формат путешествия и активности — смета пересчитывается в реальном времени и учитывает выбранный месяц.</p>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-controls">
+            <div>
+              <span class="calc-group-label">Длительность поездки</span>
+              <div class="segmented" id="calc-durations"></div>
+            </div>
+
+            <div>
+              <span class="calc-group-label">Формат и комфорт</span>
+              <div class="format-cards" id="calc-formats"></div>
+            </div>
+
+            <div>
+              <span class="calc-group-label">Сезон (синхронизировано с блоком 01)</span>
+              <div class="segmented" id="calc-seasons"></div>
+            </div>
+
+            <div>
+              <span class="calc-group-label">Впечатления по желанию</span>
+              <div class="addon-grid" id="calc-addons"></div>
+            </div>
+          </div>
+
+          <aside class="calc-summary" aria-live="polite">
+            <div class="calc-summary-eyebrow" id="calc-summary-label">Итого на 1 человека · 7 дней</div>
+            <div class="calc-total" id="calc-total">232 400 ₽</div>
+            <div class="calc-total-sub" id="calc-subtitle">С учётом ориентировочного перелёта</div>
+
+            <div class="calc-breakdown">
+              <div class="calc-line"><span>Перелёт (туда-обратно)</span><strong id="sum-flight">64 000 ₽</strong></div>
+              <div class="calc-line"><span>Жильё и транспорт</span><strong id="sum-stay">99 400 ₽</strong></div>
+              <div class="calc-line"><span>Гид и страховка</span><strong id="sum-guide">34 300 ₽</strong></div>
+              <div class="calc-line"><span>Доп. активности</span><strong id="sum-addons">0 ₽</strong></div>
+            </div>
+
+            <button type="button" class="btn btn--primary btn--block" id="send-calc-btn">Отправить этот расчёт менеджеру</button>
+            <p class="calc-deposit">Предоплата для фиксации дат: <strong id="sum-deposit">20%</strong> · Без скрытых сборов</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Quiz -->
+    <section class="section section--dark" id="quiz">
+      <div class="container">
+        <div class="section-head" style="margin-left:auto;margin-right:auto;text-align:center;">
+          <span class="eyebrow eyebrow--light">04 · Короткий подбор</span>
+          <h2>Какая вы стихия Исландии?</h2>
+          <p>Три вопроса без воды — в конце покажем ваш формат отдыха, подходящий месяц и готовую программу.</p>
+        </div>
+
+        <div class="quiz-shell" id="quiz-shell" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 5. Postcard Builder -->
+    <section class="section" id="postcard">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">05 · Сувенир на память</span>
+          <h2>Открытка из Рейкьявика</h2>
+          <p>Соберите персональную открытку, выберите кадр и почтовый штамп, подпишите тёплые слова и скачайте готовый PNG для Telegram или распечатки.</p>
+        </div>
+
+        <div class="postcard-grid">
+          <div class="postcard-controls">
+            <div>
+              <span class="calc-group-label">1. Выберите фотографию</span>
+              <div class="thumb-row" id="pc-thumbs"></div>
+            </div>
+            <div>
+              <span class="calc-group-label">2. Почтовая марка и штемпель</span>
+              <div class="stamp-row" id="pc-stamps"></div>
+            </div>
+            <div class="field">
+              <label for="pc-to">Кому отправляем</label>
+              <input type="text" id="pc-to" value="Моим друзьям" maxlength="36" placeholder="Например: Лене в Москву" />
+            </div>
+            <div class="field">
+              <label for="pc-msg">Текст открытки</label>
+              <textarea id="pc-msg" rows="3" maxlength="160">Здесь ветер пахнет океаном, вода сама греет лаву, а небо ночью рисует зелёные полосы. Обязательно слетаем вместе.</textarea>
+            </div>
+            <div class="field">
+              <label for="pc-from">Подпись</label>
+              <input type="text" id="pc-from" value="Ярослав · Рейкьявик" maxlength="36" />
+            </div>
+            <button type="button" class="btn btn--teal btn--block" id="download-postcard-btn">Скачать открытку PNG</button>
+          </div>
+
+          <div class="postcard-stage">
+            <div class="postcard-canvas-wrap">
+              <canvas id="postcard-canvas" class="postcard-canvas" width="1200" height="760" aria-label="Превью почтовой открытки из Исландии"></canvas>
+            </div>
+            <p class="postcard-hint">Генерируется локально в браузере (Canvas API) — скачивается мгновенно, без водяных знаков и загрузок на сервер.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Tours & Prices -->
+    <section class="section section--alt" id="tours">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">06 · Готовые программы</span>
+          <h2>Три проверенных маршрута по острову</h2>
+          <p>Любую программу можно сдвинуть по датам, перевести на формат автодома или дополнить вертолётным вылетом.</p>
+        </div>
+
+        <div class="tours-grid" id="tours-grid"></div>
+      </div>
+    </section>
+
+    <!-- 7. Reviews -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div style="max-width:580px;">
+            <span class="eyebrow">07 · Опыт гостей</span>
+            <h2>Как проходят поездки на деле</h2>
+            <p>Живые впечатления путешественников, отфильтрованные по формату компании.</p>
+          </div>
+          <div class="filter-pills" id="review-filters" role="group" aria-label="Фильтр отзывов">
+            <button type="button" class="filter-btn is-active" data-filter="all">Все</button>
+            <button type="button" class="filter-btn" data-filter="pair">Пара</button>
+            <button type="button" class="filter-btn" data-filter="solo">Соло</button>
+            <button type="button" class="filter-btn" data-filter="family">Семья</button>
+          </div>
+        </div>
+
+        <div class="reviews-grid" id="reviews-grid"></div>
+      </div>
+    </section>
+
+    <!-- 8. Smart Lead Form -->
+    <section class="section section--dark" id="lead-form">
+      <div class="container">
+        <div class="lead-grid">
+          <div class="lead-summary-card">
+            <span class="eyebrow eyebrow--light">08 · Умная заявка</span>
+            <h3>Мы уже собрали черновик вашего маршрута</h3>
+            <p class="lead-summary-note">Ничего не нужно переписывать в чат вручную — всё, что вы выбрали на странице, автоматически прикрепилось к заявке.</p>
+
+            <div class="summary-rows">
+              <div class="summary-row">
+                <span>Месяц поездки</span>
+                <strong id="lead-month-val">Март</strong>
+              </div>
+              <div class="summary-row">
+                <span>Выбранная программа</span>
+                <strong id="lead-tour-val">Классика Ring Road (7 дней)</strong>
+              </div>
+              <div class="summary-row">
+                <span>Точки с карты</span>
+                <strong id="lead-spots-val">Рейкьявик, Рейнисфьяра</strong>
+              </div>
+              <div class="summary-row">
+                <span>Расчёт калькулятора</span>
+                <strong id="lead-budget-val">232 400 ₽ / чел.</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="lead-form-card">
+            <form class="lead-form" id="booking-form">
+              <h3 style="font-size:30px;">Получить план поездки и точные даты</h3>
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="lead-name">Как вас зовут</label>
+                  <input type="text" id="lead-name" required placeholder="Например, Анна" />
+                </div>
+                <div class="field">
+                  <label for="lead-contact">Telegram или телефон</label>
+                  <input type="text" id="lead-contact" required placeholder="@username или +7..." />
+                </div>
+              </div>
+              <div class="field">
+                <label for="lead-channel">Куда прислать маршрут и расчёт</label>
+                <select id="lead-channel">
+                  <option value="Telegram">В Telegram (отвечаем за 20 минут)</option>
+                  <option value="WhatsApp">В WhatsApp</option>
+                  <option value="Телефон">Созвон на 10 минут</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="lead-comment">Пожелания (необязательно)</label>
+                <textarea id="lead-comment" rows="2" placeholder="Даты отпуска, сколько человек, нужна ли помощь с визой"></textarea>
+              </div>
+              <button type="submit" class="btn btn--primary btn--block">Отправить черновик маршрута</button>
+              <p class="form-note">Демо-режим: данные никуда не отправляются. Это живой интерактивный прототип посадочной страницы.</p>
+            </form>
+
+            <div class="form-success" id="form-success">
+              <h3>Заявка собрана!</h3>
+              <p id="form-success-text" style="margin:0 0 14px;font-size:14.5px;"></p>
+              <button type="button" class="btn btn--teal btn--sm" id="reset-form-btn">Изменить параметры и отправить снова</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. SEO Guide & FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">09 · Подготовка и ответы</span>
+          <h2>Полезно знать перед вылетом в Исландию</h2>
+        </div>
+
+        <div class="seo-faq-grid">
+          <div class="seo-guide-card">
+            <h3>Короткий гид по поездке из РФ</h3>
+            <p>
+              <strong>Виза и документы.</strong> Для въезда в Исландию нужен действующий шенген. Подача возможна заранее через визовые центры стран с открытым приёмом: мы готовим маршрутный лист, подтверждение отелей и страховку под нужные даты.
+            </p>
+            <p>
+              <strong>Логистика и деньги.</strong> Удобные рейсы идут со стыковкой в Стамбуле, Ереване или Белграде. На месте почти везде работают бесконтактные карты зарубежных банков, а наличные кроны (ISK) удобно поменять в аэропорту Кефлавик на пару мелких парковок.
+            </p>
+            <div class="seo-extra" id="seo-extra">
+              <h4>Вождение и дороги F-roads</h4>
+              <p>Кольцевая дорога №1 полностью асфальтирована и чистится круглый год. Горные трассы с индексом F (в центр острова к Ландманналаугару) открываются только с середины июня по сентябрь и требуют полного привода 4×4.</p>
+              <h4>Сезонная экипировка</h4>
+              <p>Главный враг комфорта в Исландии — не мороз, а влажный атлантический ветер. Даже летом в рюкзаке должны быть мембранная куртка, непромокаемые ботинки и шапка; купальник тоже пригодится в любой месяц для горячих источников.</p>
+            </div>
+            <button type="button" class="btn btn--outline btn--sm" id="toggle-seo-btn">Развернуть полный гид</button>
+          </div>
+
+          <div class="faq-list" id="faq-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:#fff;">Северный маршрут · Исландия</strong> — интерактивный UX/UI-прототип посадочной страницы для тревел-сайта.
+      </div>
+      <div class="footer-links">
+        <a href="https://synndicate.ru/keisy/chernye-kamni/" target="_blank" rel="noopener">Кейс «Черные камни»</a>
+        <a href="https://dengel88.github.io/syndicate-labs/island-passport-bohol/" target="_blank" rel="noopener">Карта о. Бохол</a>
+        <a href="https://synndicate.ru/" target="_blank" rel="noopener">SyNNdicate</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bar -->
+  <div class="mobile-sticky" id="mobile-sticky">
+    <div class="mobile-sticky-price">
+      <span id="sticky-sub">7 дней · Март</span>
+      <strong id="sticky-price">232 400 ₽</strong>
+    </div>
+    <a href="#lead-form" class="btn btn--primary btn--sm">Подобрать тур</a>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
