@@ -38,7 +38,7 @@
     const menu = document.getElementById("mobile-menu");
 
     const onScroll = () => {
-      header.classList.toggle("is-scrolled", window.scrollY > 40);
+      header.classList.toggle("is-scrolled", window.scrollY > 20);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -146,7 +146,7 @@
 
       const label = document.createElementNS(svgNS, "text");
       label.setAttribute("class", "map-pin-label");
-      const labelY = spot.id === "reynisfjara" ? spot.y + 24 : spot.y - 14;
+      const labelY = (spot.id === "reynisfjara" || spot.id === "jokulsarlon") ? spot.y + 24 : spot.y - 14;
       const labelX = spot.id === "reykjavik" ? spot.x - 10 : spot.x;
       label.setAttribute("x", String(labelX));
       label.setAttribute("y", String(labelY));
@@ -573,10 +573,10 @@
 
       ctx.fillStyle = "rgba(255,255,255,0.88)";
       ctx.font = "700 18px Manrope, sans-serif";
-      ctx.fillText("ICELAND · 64°08′ N 21°56′ W", pad + 26, h - pad - 54);
+      ctx.fillText("ICELAND · 64°08′ N 21°56′ W", pad + 26, h - pad - 66);
       ctx.font = "600 44px 'Cormorant Garamond', Georgia, serif";
       ctx.fillStyle = "#ffffff";
-      ctx.fillText("Greetings from Reykjavík", pad + 26, h - pad - 18);
+      ctx.fillText("Greetings from Reykjavík", pad + 26, h - pad - 20);
       ctx.restore();
     } catch (_) {
       ctx.fillStyle = "#16232e";
@@ -610,19 +610,36 @@
     ctx.fillText(stampObj.sub.toUpperCase(), stX + stampW / 2, stY + 132);
     ctx.restore();
 
-    // Circular postmark cancellation
+    // Circular postmark cancellation (positioned cleanly left of stamp with slight overlap)
+    const pmX = stX - 54;
+    const pmY = stY + 76;
     ctx.save();
-    ctx.strokeStyle = "rgba(14,23,31,0.42)";
+    ctx.strokeStyle = "rgba(14,23,31,0.46)";
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.arc(stX - 24, stY + 106, 46, 0, Math.PI * 2);
+    ctx.arc(pmX, pmY, 44, 0, Math.PI * 2);
     ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(pmX, pmY, 37, 0, Math.PI * 2);
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    // Subtle postal wave lines extending over stamp
+    ctx.strokeStyle = "rgba(255,255,255,0.28)";
+    ctx.lineWidth = 1.4;
+    for (let i = -1; i <= 1; i++) {
+      const wy = pmY + i * 9;
+      ctx.beginPath();
+      ctx.moveTo(stX - 6, wy);
+      ctx.quadraticCurveTo(stX + 16, wy - 5, stX + 36, wy);
+      ctx.stroke();
+    }
     ctx.textAlign = "center";
-    ctx.fillStyle = "rgba(14,23,31,0.58)";
-    ctx.font = "700 10px Manrope, sans-serif";
-    ctx.fillText("REYKJAVIK", stX - 24, stY + 96);
-    ctx.fillText("AIR MAIL", stX - 24, stY + 112);
-    ctx.fillText(ICELAND_DATA.months[state.monthIdx].short.toUpperCase() + " 2027", stX - 24, stY + 126);
+    ctx.fillStyle = "rgba(14,23,31,0.68)";
+    ctx.font = "800 9.5px Manrope, sans-serif";
+    ctx.fillText("REYKJAVIK", pmX, pmY - 10);
+    ctx.font = "700 9px Manrope, sans-serif";
+    ctx.fillText("AIR MAIL", pmX, pmY + 5);
+    ctx.fillText(ICELAND_DATA.months[state.monthIdx].short.toUpperCase() + " 2027", pmX, pmY + 19);
     ctx.restore();
 
     // Postcard header
@@ -643,14 +660,14 @@
     ctx.strokeStyle = "rgba(22,32,42,0.16)";
     ctx.lineWidth = 1.5;
     ctx.beginPath();
-    ctx.moveTo(rx, stY + 286);
-    ctx.lineTo(rx + rw, stY + 286);
+    ctx.moveTo(rx, stY + 278);
+    ctx.lineTo(rx + rw, stY + 278);
     ctx.stroke();
 
     // Message body
     ctx.fillStyle = "#24323d";
     ctx.font = "500 22px Manrope, sans-serif";
-    wrapCanvasText(ctx, msgText, rx, stY + 332, rw, 34, 6);
+    wrapCanvasText(ctx, msgText, rx, stY + 324, rw, 34, 6);
 
     // Signature
     ctx.fillStyle = "#0b7a75";

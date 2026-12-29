@@ -232,6 +232,7 @@ h3 {
   display: flex;
   align-items: center;
   color: #fff;
+  background: linear-gradient(180deg, rgba(8, 16, 23, 0.5) 0%, rgba(8, 16, 23, 0) 100%);
   transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
