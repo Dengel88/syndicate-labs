@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Туры в Италию · Концепт Lena Tour — 3 новых интерактива и AI-консьерж</title>
+  <meta name="description" content="Интерактивный концепт страницы «Туры в Италию» для Lena Tour: Балансир маршрута, Шенген-радар, шторка «Пик сезона ↔ без толп», умный AI-консьерж со сквозным переходом на Грецию, Японию и КНДР и чистая мобильная анкета." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TouristTrip",
+    "name": "Индивидуальные маршруты по Италии — концепт Lena Tour",
+    "description": "Интерактивный подбор тура по Италии без толп: Балансир вкусов, Шенген-радар, сравнение сезонов и умный AI-консьерж с переключением на Грецию, Японию и КНДР.",
+    "touristType": ["Пары", "Индивидуальные путешественники", "Ценители гастрономии и искусства"],
+    "provider": {
+      "@type": "Organization",
+      "name": "Lena Tour (концепт)",
+      "url": "https://lena-tour.com/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Чем эта концепт-страница отличается от текущих туров на lena-tour.com?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Добавлены 3 оригинальные механики (Балансир Италии с индексом усталости, Шенген-радар, шторка «Пик сезона / Без толп»), исправлены двойные стрелки у select и наезды плавающих кнопок на телефоне, а также встроен AI-консьерж со сквозным переключением между странами."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Сколько времени нужно на оформление итальянского шенгена?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "В спокойные месяцы закладывайте 5–6 недель, перед высоким сезоном — 7–8 недель. Если вылет ближе, Шенген-радар честно предупреждает и переводит в AI-консьерж за вариантом без шенгена."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#hero">
+        <span class="brand-mark" aria-hidden="true">LT</span>
+        <span class="brand-text">
+          <strong>Lena Tour</strong>
+          <small>Италия · Концепт</small>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Разделы страницы">
+        <a href="#balancer">Балансир</a>
+        <a href="#visa-radar">Шенген-радар</a>
+        <a href="#curtain">Без толп</a>
+        <a href="#ai-concierge">AI-консьерж</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="sections-dropdown">
+          <button class="btn-sections" type="button" id="btn-sections" aria-expanded="false" aria-controls="sections-menu">
+            Разделы
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="sections-menu" id="sections-menu" hidden>
+            <a href="#balancer">1. Балансир Италии</a>
+            <a href="#visa-radar">2. Шенген-радар</a>
+            <a href="#curtain">3. Две Италии (шторка)</a>
+            <a href="#ai-concierge">4. AI-консьерж + TG-бот</a>
+            <a href="#podbor">5. Умная анкета</a>
+            <a href="#faq">6. Частые вопросы</a>
+          </div>
+        </div>
+
+        <a class="btn-header-cta" href="#podbor">Подобрать тур</a>
+
+        <button class="burger-btn" type="button" id="btn-burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-drawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE DRAWER -->
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <div class="mobile-drawer-backdrop" id="drawer-backdrop"></div>
+    <div class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="Навигация по сайту">
+      <div class="drawer-head">
+        <strong>Lena Tour · Италия</strong>
+        <button class="drawer-close" type="button" id="btn-drawer-close" aria-label="Закрыть меню">×</button>
+      </div>
+      <div class="drawer-links">
+        <a href="#balancer">1. Балансир Италии</a>
+        <a href="#visa-radar">2. Шенген-радар</a>
+        <a href="#curtain">3. Две Италии: пик ↔ без толп</a>
+        <a href="#ai-concierge">4. AI-консьерж между странами</a>
+        <a href="#podbor">5. Умная анкета (демо)</a>
+        <a href="#faq">6. Вопросы и ответы</a>
+      </div>
+      <div class="drawer-divider"></div>
+      <div class="drawer-caption">Живые страны Lena Tour:</div>
+      <div class="drawer-ext-links">
+        <a href="https://lena-tour.com/tury/greciya/" target="_blank" rel="noopener noreferrer">Греция ↗</a>
+        <a href="https://lena-tour.com/tury/yaponiya/" target="_blank" rel="noopener noreferrer">Япония ↗</a>
+        <a href="https://lena-tour.com/tury/severnaya-koreya/" target="_blank" rel="noopener noreferrer">Северная Корея ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero-media">
+        <img src="assets/hero-italy.jpg" alt="Побережье Амальфи и Позитано на закате" width="1344" height="756" />
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+      <div class="container hero-content">
+        <div class="hero-eyebrow">Концепт под Lena Tour · 3 новые механики + AI-консьерж</div>
+        <h1>Туры в Италию без толп, <em>переплат</em> и визовой лотереи</h1>
+        <p class="hero-lead">
+          Вместо повтора виджетов из Японии, Греции и КНДР — три новых интерактива, заточенных именно под боль итальянского туриста.
+          Плюс умный AI-консьерж, который не теряет лида, если Италия не подходит по срокам или бюджету, а аккуратно переводит его на Грецию, Японию или КНДР с переносом всех параметров.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-lime" href="#balancer">Попробовать 3 механики ↓</a>
+          <a class="btn btn-glass" href="#ai-concierge">Спросить AI-консьержа</a>
+        </div>
+        <div class="hero-badges">
+          <span>Живой концепт · от 195 000 ₽ на двоих</span>
+          <span>Чистая мобилка 390 px без наездов</span>
+          <span>Одиночные стрелки у всех select</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- VALUE STRIP -->
+    <section class="strip">
+      <div class="container strip-grid">
+        <div class="strip-item">
+          <span class="strip-num">01</span>
+          <div>
+            <strong>Новые механики</strong>
+            <p>Балансир вкусов, Шенген-радар и шторка «пик / без толп» — без повтора ширм, открыток и квизов.</p>
+          </div>
+        </div>
+        <div class="strip-item">
+          <span class="strip-num">02</span>
+          <div>
+            <strong>Сквозной AI-консьерж</strong>
+            <p>Если нет шенгена или мал бюджет — бот честно советует Грецию, Японию или КНДР на lena-tour.com.</p>
+          </div>
+        </div>
+        <div class="strip-item">
+          <span class="strip-num">03</span>
+          <div>
+            <strong>Единая связка в анкету</strong>
+            <p>Каждый выбор сам улетает в форму #podbor и готовый бриф для Telegram-бота Елены.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE 1: BALANCER -->
+    <section class="section" id="balancer">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Интерактив 1 · Новая механика</div>
+          <h2>Балансир Италии: Море · История · Гастро и вино</h2>
+          <p>Не тест на личность и не один ползунок. Сдвиньте три связанные пропорции — треугольник вкусов сам найдёт подходящий маршрут, посчитает бюджет на двоих и честно предупредит, если переездов слишком много.</p>
+        </div>
+
+        <div class="preset-row" id="balancer-presets" role="group" aria-label="Быстрые сценарии"></div>
+
+        <div class="balancer-grid">
+          <div class="card balancer-controls">
+            <div class="triangle-wrap">
+              <svg viewBox="0 0 260 220" class="triangle-svg" aria-label="Треугольник баланса вкусов">
+                <polygon points="130,22 28,194 232,194" class="tri-outer" />
+                <polygon points="130,66 64,174 196,174" class="tri-inner" />
+                <line x1="130" y1="22" x2="130" y2="194" class="tri-axis" />
+                <line x1="28" y1="194" x2="181" y2="108" class="tri-axis" />
+                <line x1="232" y1="194" x2="79" y2="108" class="tri-axis" />
+                <text x="130" y="14" text-anchor="middle" class="tri-lbl tri-art">Искусство</text>
+                <text x="28" y="213" text-anchor="start" class="tri-lbl tri-sea">Море</text>
+                <text x="232" y="213" text-anchor="end" class="tri-lbl tri-food">Вино и еда</text>
+                <circle id="tri-dot-glow" cx="130" cy="130" r="14" class="tri-dot-glow" />
+                <circle id="tri-dot" cx="130" cy="130" r="7" class="tri-dot" />
+              </svg>
+            </div>
+
+            <div class="axis-sliders">
+              <div class="axis-row">
+                <div class="axis-top">
+                  <label for="slider-art"><span class="dot dot-art"></span> Античность и искусство</label>
+                  <strong id="val-art">50%</strong>
+                </div>
+                <input type="range" id="slider-art" min="0" max="100" step="5" value="50" />
+              </div>
+
+              <div class="axis-row">
+                <div class="axis-top">
+                  <label for="slider-sea"><span class="dot dot-sea"></span> Море, озёра и пляж</label>
+                  <strong id="val-sea">15%</strong>
+                </div>
+                <input type="range" id="slider-sea" min="0" max="100" step="5" value="15" />
+              </div>
+
+              <div class="axis-row">
+                <div class="axis-top">
+                  <label for="slider-food"><span class="dot dot-food"></span> Вино, еда и деревушки</label>
+                  <strong id="val-food">35%</strong>
+                </div>
+                <input type="range" id="slider-food" min="0" max="100" step="5" value="35" />
+              </div>
+            </div>
+
+            <div class="toggles-grid">
+              <div class="toggle-group">
+                <span class="toggle-lbl">Опыт в Италии</span>
+                <div class="seg" id="exp-toggle">
+                  <button type="button" class="seg-btn active" data-exp="true">Впервые</button>
+                  <button type="button" class="seg-btn" data-exp="false">Уже был(а)</button>
+                </div>
+              </div>
+              <div class="toggle-group">
+                <span class="toggle-lbl">Темп поездки</span>
+                <div class="seg" id="pace-toggle">
+                  <button type="button" class="seg-btn" data-pace="dolce">Dolce Vita</button>
+                  <button type="button" class="seg-btn active" data-pace="balanced">Баланс</button>
+                  <button type="button" class="seg-btn" data-pace="max">Максимум</button>
+                </div>
+              </div>
+              <div class="toggle-group toggle-wide">
+                <span class="toggle-lbl">Длительность поездки</span>
+                <div class="seg" id="days-toggle">
+                  <button type="button" class="seg-btn" data-days="7">7 ночей</button>
+                  <button type="button" class="seg-btn active" data-days="10">10 ночей</button>
+                  <button type="button" class="seg-btn" data-days="14">14 ночей</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <article class="card balancer-result" id="balancer-result" aria-live="polite"></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE 2: SCHENGEN RADAR -->
+    <section class="section section-alt" id="visa-radar">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Интерактив 2 · Новая механика</div>
+          <h2>Шенген-радар: успеете ли оформить визу к вашим датам</h2>
+          <p>Главная причина сорванных заявок на Италию — человек приходит за 3 недели до отпуска без визы. Радар сразу строит обратный таймлайн, а при красном сигнале переводит в AI-консьерж за страной без долгого шенгена.</p>
+        </div>
+
+        <div class="card visa-card">
+          <div class="visa-controls">
+            <div class="field">
+              <label for="visa-status">Что сейчас с визой?</label>
+              <div class="select-wrap">
+                <select id="visa-status">
+                  <option value="no_visa_msk">Нет визы · подача Москва / СПб</option>
+                  <option value="no_visa_reg">Нет визы · подача из региона</option>
+                  <option value="has_visa">Уже есть действующий шенген</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="visa-month">Когда планируете вылет?</label>
+              <div class="select-wrap">
+                <select id="visa-month"></select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="visa-pax">Сколько путешественников?</label>
+              <div class="select-wrap">
+                <select id="visa-pax">
+                  <option value="1">1 взрослый</option>
+                  <option value="2" selected>2 взрослых</option>
+                  <option value="3">3 человека / семья</option>
+                  <option value="4">4 человека</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="visa-output" id="visa-output" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE 3: BEFORE / AFTER CURTAIN -->
+    <section class="section" id="curtain">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Интерактив 3 · Новая механика</div>
+          <h2>Две Италии: пик сезона ↔ маршрут Елены без толп</h2>
+          <p>Потяните ползунок вправо или влево. Одна и та же страна даёт разное настроение, очереди и ценник — разница в 35–40% на отелях и в том, запомните ли вы отпуск как гонку или как удовольствие.</p>
+        </div>
+
+        <div class="preset-row" id="curtain-tabs" role="tablist" aria-label="Локации сравнения"></div>
+
+        <div class="card curtain-card">
+          <div class="curtain-stage" id="curtain-stage">
+            <img id="curtain-img-velvet" class="curtain-img curtain-base" src="assets/italy-velvet-quiet.jpg" alt="Спокойная Италия в бархатный сезон" />
+            <div class="curtain-overlay" id="curtain-overlay">
+              <img id="curtain-img-peak" class="curtain-img curtain-top" src="assets/italy-peak-crowd.jpg" alt="Пик туристического сезона в Италии" />
+            </div>
+            <div class="curtain-label label-left" id="curtain-lbl-left">Пик сезона · июль</div>
+            <div class="curtain-label label-right" id="curtain-lbl-right">Маршрут Елены · сентябрь</div>
+            <div class="curtain-handle" id="curtain-handle" aria-hidden="true">
+              <span class="handle-knob">↔</span>
+            </div>
+            <label for="curtain-range" class="sr-only">Положение шторки сравнения</label>
+            <input type="range" id="curtain-range" class="curtain-range" min="10" max="90" value="50" />
+          </div>
+
+          <div class="curtain-compare-grid" id="curtain-metrics"></div>
+
+          <div class="curtain-cta-row">
+            <p class="curtain-note" id="curtain-note"></p>
+            <button type="button" class="btn btn-primary" id="btn-curtain-apply">Хочу маршрут без толп (как справа) → в анкету</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BONUS: CROSS-COUNTRY AI CONCIERGE + TG HANDOFF -->
+    <section class="section section-dark" id="ai-concierge">
+      <div class="container">
+        <div class="section-head head-light">
+          <div class="kicker kicker-lime">Бонус · Решение главной утечки на lena-tour.com</div>
+          <h2>Умный AI-консьерж со сквозной маршрутизацией между странами</h2>
+          <p>На текущих страницах «Посадочный талон» не связан с анкетой и даже теряет выбранную страну. Здесь консьерж понимает запрос живым текстом: подбирает Италию <strong>или честно переключает на Грецию, Японию или КНДР</strong>, сохраняя бюджет и даты для Telegram-бота Елены.</p>
+        </div>
+
+        <div class="concierge-chips" id="concierge-chips"></div>
+
+        <div class="concierge-grid">
+          <div class="concierge-chat-card">
+            <div class="chat-head">
+              <div class="chat-avatar" aria-hidden="true">Е</div>
+              <div>
+                <strong>AI-консьерж Lena Tour</strong>
+                <small><span class="dot-online"></span> Демо-режим · связывает Италию, Грецию, Японию и КНДР</small>
+              </div>
+            </div>
+
+            <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+
+            <form class="chat-form" id="chat-form">
+              <label for="chat-input" class="sr-only">Опишите ваш запрос на поездку</label>
+              <input id="chat-input" type="text" placeholder="Например: шенгена нет, хочу море до 160 тыс. в мае" autocomplete="off" />
+              <button type="submit" class="btn btn-lime">Подобрать</button>
+            </form>
+          </div>
+
+          <aside class="concierge-side">
+            <div class="side-card" id="concierge-rec-card">
+              <div class="side-kicker">Рекомендация консьержа</div>
+              <div id="concierge-rec-body">
+                <p class="side-placeholder">Нажмите любой сценарий выше или напишите запрос — покажу, оставит ли бот туриста в Италии или аккуратно переведёт на Грецию, Японию или КНДР.</p>
+              </div>
+            </div>
+
+            <div class="side-card tg-card">
+              <div class="tg-card-head">
+                <div>
+                  <div class="side-kicker">Связка с Telegram-ботом Елены</div>
+                  <strong>Карточка лида, которая падает в TG</strong>
+                </div>
+                <button type="button" class="btn-tg-toggle" id="btn-toggle-tg">Обновить превью</button>
+              </div>
+              <div class="tg-bubble" id="tg-preview"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SMART LEAD FORM -->
+    <section class="section" id="podbor">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Финальный шаг · Единый хаб всех виджетов</div>
+          <h2>Умная анкета для подбора тура</h2>
+          <p>Все выборы из Балансира, Шенген-радара, Шторки и AI-консьержа сами подтягиваются сюда. Обратите внимание на чистые поля select — одна аккуратная стрелка и текст строго по центру на любом экране.</p>
+        </div>
+
+        <div class="card podbor-card">
+          <div class="brief-banner" id="brief-banner">
+            <div class="brief-head">
+              <strong>Собранный бриф (<span id="brief-count">0</span> параметров)</strong>
+              <button type="button" class="btn-link" id="btn-reset-brief">Сбросить всё</button>
+            </div>
+            <div class="brief-chips" id="brief-chips">
+              <span class="brief-empty">Пока ничего не передано — покликайте любой интерактив выше или заполните поля вручную.</span>
+            </div>
+          </div>
+
+          <form class="podbor-form" id="podbor-form" novalidate>
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="f-country">Направление</label>
+                <div class="select-wrap">
+                  <select id="f-country" name="country">
+                    <option value="italy">Италия</option>
+                    <option value="greece">Греция (смена из AI-консьержа)</option>
+                    <option value="japan">Япония (смена из AI-консьержа)</option>
+                    <option value="dprk">Северная Корея (смена из AI-консьержа)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="f-from">Город вылета</label>
+                <input id="f-from" type="text" value="Москва" placeholder="Москва, Санкт-Петербург..." />
+              </div>
+
+              <div class="field">
+                <label for="f-month">Когда</label>
+                <input id="f-month" type="text" value="Сентябрь 2027" placeholder="Например: май 2027" />
+              </div>
+
+              <div class="field">
+                <label for="f-nights">Ночей</label>
+                <input id="f-nights" type="number" min="3" max="30" value="10" />
+              </div>
+
+              <div class="field">
+                <label for="f-budget">Бюджет на всех, ₽</label>
+                <input id="f-budget" type="text" value="250 000" placeholder="Например: 250 000" />
+              </div>
+
+              <div class="field">
+                <label for="f-kids">Сколько детей</label>
+                <div class="select-wrap">
+                  <select id="f-kids">
+                    <option value="0">Без детей</option>
+                    <option value="1">1 ребёнок</option>
+                    <option value="2">2 детей</option>
+                    <option value="3">3+ детей</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-wish">Маршрут, баланс вкусов и пожелания</label>
+              <textarea id="f-wish" rows="4" placeholder="Сюда автоматически попадут маршрут из Балансира, статус шенгена и пожелание из Шторки..."></textarea>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="field">
+                <label for="f-name">Ваше имя*</label>
+                <input id="f-name" type="text" placeholder="Елена" required />
+              </div>
+              <div class="field">
+                <label for="f-channel">Как связаться</label>
+                <div class="select-wrap">
+                  <select id="f-channel">
+                    <option value="telegram">Telegram</option>
+                    <option value="max">MAX</option>
+                    <option value="whatsapp">WhatsApp</option>
+                    <option value="phone">Звонок</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="f-contact">Контакт*</label>
+                <input id="f-contact" type="text" placeholder="@nick или +7 900..." required />
+              </div>
+            </div>
+
+            <div class="form-footer">
+              <label class="checkbox-label">
+                <input type="checkbox" id="f-pd" checked />
+                <span>Демо-форма: данные никуда не улетают, покажу готовую заявку и сообщение для Telegram-бота.</span>
+              </label>
+              <button type="submit" class="btn btn-primary btn-lg">Проверить отправку (демо) →</button>
+            </div>
+
+            <div class="demo-submit-result" id="demo-submit-result" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Вопросы и детали реализации</div>
+          <h2>Коротко о том, как это встраивается в lena-tour.com</h2>
+        </div>
+        <div class="faq-list" id="faq-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Lena Tour · Италия (интерактивный концепт)</strong>
+        <p>Демо-прототип Ярослава Цюка: 3 новых интерактива, AI-консьерж с переключением на Грецию, Японию и КНДР, превью Telegram-бота и исправленный мобильный UX.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://lena-tour.com/tury/greciya/" target="_blank" rel="noopener noreferrer">Греция ↗</a>
+        <a href="https://lena-tour.com/tury/yaponiya/" target="_blank" rel="noopener noreferrer">Япония ↗</a>
+        <a href="https://lena-tour.com/tury/severnaya-koreya/" target="_blank" rel="noopener noreferrer">Северная Корея ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SINGLE NON-OVERLAPPING MOBILE STICKY BAR -->
+  <div class="mobile-sticky-bar" id="mobile-sticky-bar" aria-label="Быстрые действия">
+    <a href="#ai-concierge" class="msb-btn msb-ghost">AI-консьерж</a>
+    <a href="#podbor" class="msb-btn msb-primary">К анкете (<span id="msb-count">0</span>) →</a>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
