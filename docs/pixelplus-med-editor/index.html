@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedSEO Editorial OS — Рабочий стенд AI-редактора для Пиксель Плюс и Pixel Tools</title>
+  <meta name="description" content="Интерактивный прототип рабочего места AI-редактора медицинского контента: живой аудитор 38-ФЗ, YMYL/E-E-A-T, анти-нейрослоп, SEO/GEO и конвейер ChatGPT + Pixel Tools." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">M+</div>
+        <div class="brand-copy">
+          <div class="brand-title">MedSEO Editorial OS <span class="brand-tag">MVP</span></div>
+          <div class="brand-sub">Ярослав Цюк · AI-редактор и контент-лид под стек Пиксель Плюс &amp; Pixel Tools</div>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <span class="pill pill-live"><span class="dot-live"></span> Прототип под вакансию</span>
+        <span class="pill pill-award">Лауреат Премии креативных индустрий 2026</span>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Удалённо · Полная занятость 5/2 · Коммерческий и YMYL-контент</div>
+        <h1>Редактура медицинского контента на потоке: <span>ChatGPT + Pixel Tools</span> без переспама и рисков 38-ФЗ</h1>
+        <p>
+          Вместо обычного резюме собрал рабочий стенд под задачи вашей вакансии.
+          Внутри — живой аудитор текста (нейрослоп, переспам, LSI, 38-ФЗ ст. 24 и GEO-готовность под Алису / AI Overview),
+          6-этапный конвейер с промптами, реальные сравнения «до / после» для услуг, каталога и статей,
+          плюс рубрикатор приёмки работ копирайтеров.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" type="button" data-jump-tab="auditor">Открыть живой аудитор</button>
+          <button class="btn btn-ghost" type="button" data-jump-tab="pipeline">Промпты для ChatGPT и Pixel Tools</button>
+        </div>
+      </div>
+      <div class="hero-metrics">
+        <div class="metric-box">
+          <div class="metric-val">4 слоя</div>
+          <div class="metric-lbl">Anti-Slop · SEO · 38-ФЗ · GEO</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">6 этапов</div>
+          <div class="metric-lbl">от кластера до проверки врачом</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">3 формата</div>
+          <div class="metric-lbl">услуга · каталог · YMYL-статья</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">100 б.</div>
+          <div class="metric-lbl">рубрика приёмки копирайтеров</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TABS -->
+    <nav class="tabs" role="tablist" aria-label="Разделы стенда">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="auditor">1. Живой аудитор</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="pipeline">2. Конвейер &amp; Промпты</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="samples">3. До / После (3 формата)</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="standards">4. Стандарты &amp; Оценка</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="profile">5. Опыт &amp; План 30 дней</button>
+    </nav>
+
+    <!-- TAB 1: LIVE AUDITOR -->
+    <section id="tab-auditor" class="tab-panel active" role="tabpanel">
+      <div class="section-head">
+        <div>
+          <h2>Живой AI-аудитор медицинского текста</h2>
+          <p>Выберите один из трёх кейсов (услуга клиники, карточка товара или инфостатья) или вставьте свой черновик — все метрики пересчитаются прямо в браузере. Посмотрите, как индекс качества прыгает после редактуры.</p>
+        </div>
+      </div>
+
+      <div class="preset-bar">
+        <div class="preset-group" id="auditor-presets" role="group" aria-label="Примеры текстов"></div>
+        <div class="version-toggle" role="group" aria-label="Версия черновика">
+          <button class="seg-btn active" type="button" id="btn-load-raw">Сырой ChatGPT</button>
+          <button class="seg-btn" type="button" id="btn-load-clean">После редактуры</button>
+        </div>
+      </div>
+
+      <div class="auditor-grid">
+        <!-- LEFT: EDITOR -->
+        <div class="card editor-card">
+          <div class="editor-head">
+            <div>
+              <div class="card-kicker" id="editor-format-label">Коммерческая услуга клиники</div>
+              <h3 id="editor-case-title">МРТ позвоночника 1,5 Тл в Москве</h3>
+            </div>
+            <span class="status-badge" id="editor-version-badge">Черновик AI</span>
+          </div>
+
+          <div class="keyword-row">
+            <label for="keyphrase-input" class="field-lbl">Целевой ключ (для оценки плотности):</label>
+            <input id="keyphrase-input" class="text-input" type="text" value="мрт позвоночника" placeholder="Например: мрт позвоночника" />
+          </div>
+
+          <div class="lsi-wrap">
+            <div class="lsi-title">Ожидаемые LSI-маркеры (подсвечиваются при наличии в тексте):</div>
+            <div class="lsi-chips" id="auditor-lsi-chips"></div>
+          </div>
+
+          <label for="editor-textarea" class="sr-only">Текст для проверки</label>
+          <textarea id="editor-textarea" class="editor-textarea" spellcheck="true" rows="15"></textarea>
+
+          <div class="editor-footer">
+            <div class="mini-stats" id="editor-mini-stats"></div>
+            <div class="editor-actions">
+              <button class="btn btn-sm btn-ghost" type="button" id="btn-copy-text">Скопировать текст</button>
+              <button class="btn btn-sm btn-primary" type="button" id="btn-copy-report">Отчёт для автора</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: LIVE SCORECARD -->
+        <aside class="card scorecard-card" aria-live="polite">
+          <div class="score-hero">
+            <div class="score-ring-wrap">
+              <svg class="score-ring" viewBox="0 0 110 110" width="104" height="104" aria-hidden="true">
+                <circle class="score-ring-track" cx="55" cy="55" r="46" />
+                <circle class="score-ring-bar" id="score-ring-bar" cx="55" cy="55" r="46" />
+              </svg>
+              <div class="score-ring-num">
+                <span id="overall-score">0</span>
+                <small>/ 100</small>
+              </div>
+            </div>
+            <div class="score-verdict-wrap">
+              <div class="score-kicker">Индекс готовности к публикации</div>
+              <div class="score-verdict" id="overall-verdict">—</div>
+              <div class="score-note" id="overall-note"></div>
+            </div>
+          </div>
+
+          <div class="subscore-list" id="subscore-list"></div>
+
+          <div class="seo-metrics-grid" id="seo-metrics-grid"></div>
+
+          <div class="issues-section">
+            <div class="issues-head">
+              <h3>Найденные замечания</h3>
+              <span class="issues-count" id="issues-count">0</span>
+            </div>
+            <div class="issues-list" id="issues-list"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: PIPELINE & PROMPTS -->
+    <section id="tab-pipeline" class="tab-panel" role="tabpanel">
+      <div class="section-head">
+        <div>
+          <h2>6-этапный конвейер: ChatGPT + Pixel Tools + медредакция</h2>
+          <p>Схема позволяет выпускать большой объём коммерческих и информационных текстов без скатывания в «нейрослоп». Нажмите на этап, чтобы увидеть разделение труда, KPI и готовый системный промпт.</p>
+        </div>
+      </div>
+
+      <div class="pipeline-strip" id="pipeline-steps" role="tablist" aria-label="Этапы конвейера"></div>
+
+      <div class="card pipeline-detail" id="pipeline-detail"></div>
+
+      <div class="card calc-card">
+        <div class="calc-head">
+          <div>
+            <div class="card-kicker">Экономика редакционного потока</div>
+            <h3>Калькулятор мощности редакции: вручную vs с AI-конвейером</h3>
+          </div>
+          <span class="pill pill-subtle">Оценка трудозатрат редактора</span>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-controls">
+            <div class="slider-block">
+              <div class="slider-top">
+                <label for="calc-volume">Текстов в месяц (услуги, карточки, статьи)</label>
+                <strong id="calc-volume-val">120</strong>
+              </div>
+              <input id="calc-volume" type="range" min="20" max="300" step="10" value="120" />
+            </div>
+
+            <div class="slider-block">
+              <div class="slider-top">
+                <label for="calc-writers">Копирайтеров в потоке</label>
+                <strong id="calc-writers-val">4</strong>
+              </div>
+              <input id="calc-writers" type="range" min="1" max="12" step="1" value="4" />
+            </div>
+
+            <div class="slider-block">
+              <div class="slider-top">
+                <label for="calc-ymyl">Доля сложных YMYL-материалов (%)</label>
+                <strong id="calc-ymyl-val">45%</strong>
+              </div>
+              <input id="calc-ymyl" type="range" min="10" max="100" step="5" value="45" />
+            </div>
+          </div>
+
+          <div class="calc-results">
+            <div class="calc-kpi-row">
+              <div class="calc-kpi">
+                <div class="calc-kpi-lbl">Без конвейера</div>
+                <div class="calc-kpi-val muted-val" id="calc-hours-manual">0 ч/нед</div>
+                <div class="calc-kpi-sub">ручная вычитка и переписка</div>
+              </div>
+              <div class="calc-kpi calc-kpi-accent">
+                <div class="calc-kpi-lbl">С AI-конвейером</div>
+                <div class="calc-kpi-val" id="calc-hours-ai">0 ч/нед</div>
+                <div class="calc-kpi-sub">фокус на фактах и логике</div>
+              </div>
+            </div>
+            <div class="calc-bars">
+              <div class="calc-bar-row">
+                <span>Нагрузка до</span>
+                <div class="calc-bar-track"><div class="calc-bar-fill fill-muted" id="bar-manual"></div></div>
+              </div>
+              <div class="calc-bar-row">
+                <span>Нагрузка после</span>
+                <div class="calc-bar-track"><div class="calc-bar-fill fill-blue" id="bar-ai"></div></div>
+              </div>
+            </div>
+            <div class="calc-summary" id="calc-summary"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: BEFORE / AFTER SAMPLES -->
+    <section id="tab-samples" class="tab-panel" role="tabpanel">
+      <div class="section-head">
+        <div>
+          <h2>3 боевых формата: До и После редактуры + SERP/GEO превью</h2>
+          <p>Закрываю все типы контента из вакансии: коммерческая страница услуги, карточка товара для каталога и информационная статья под Яндекс / Google и ответы нейросетей.</p>
+        </div>
+      </div>
+
+      <div class="sample-switcher" id="sample-switcher"></div>
+
+      <div id="sample-content"></div>
+    </section>
+
+    <!-- TAB 4: STANDARDS & RUBRIC -->
+    <section id="tab-standards" class="tab-panel" role="tabpanel">
+      <div class="section-head">
+        <div>
+          <h2>Стандарты качества &amp; Рубрика приёмки работ копирайтеров</h2>
+          <p>Единые правила снимают вкусовщину и экономят часы созвонов. Кликайте по оценкам критериев ниже — форма сама посчитает итоговый балл, проверит стоп-факторы 38-ФЗ и соберёт комментарий автору.</p>
+        </div>
+      </div>
+
+      <div class="standards-grid">
+        <div class="card">
+          <div class="rubric-head">
+            <div>
+              <div class="card-kicker">Чек-лист приёмки (12 критериев)</div>
+              <h3>Оценка сданного текста</h3>
+            </div>
+            <button class="btn btn-sm btn-ghost" type="button" id="btn-reset-rubric">Сбросить (демо-черновик)</button>
+          </div>
+          <div class="rubric-list" id="rubric-list"></div>
+        </div>
+
+        <aside class="card rubric-side">
+          <div class="rubric-score-box">
+            <div class="score-kicker">Итог проверки автора</div>
+            <div class="rubric-total"><span id="rubric-total">0</span> <small>/ 100</small></div>
+            <div class="rubric-status" id="rubric-status">—</div>
+            <div class="rubric-lock" id="rubric-lock" hidden>
+              Стоп-фактор 38-ФЗ / меддостоверности: публикация заблокирована независимо от суммы баллов.
+            </div>
+          </div>
+
+          <div class="rubric-feedback-wrap">
+            <div class="lsi-title">Готовый комментарий для копирайтера (Notion / Google Docs / Битрикс24):</div>
+            <textarea id="rubric-feedback" class="feedback-box" rows="10" readonly></textarea>
+            <button class="btn btn-primary btn-block" type="button" id="btn-copy-feedback">Скопировать комментарий</button>
+          </div>
+        </aside>
+      </div>
+
+      <div class="card glossary-card">
+        <div class="glossary-head">
+          <div>
+            <div class="card-kicker">Краткая памятка редполитики</div>
+            <h3>Что режем сразу при вычитке медицинских и коммерческих текстов</h3>
+          </div>
+          <div class="filter-group" id="glossary-filters">
+            <button class="chip active" type="button" data-gfilter="all">Все правила</button>
+            <button class="chip" type="button" data-gfilter="law">38-ФЗ ст. 24</button>
+            <button class="chip" type="button" data-gfilter="slop">Нейрослоп</button>
+            <button class="chip" type="button" data-gfilter="eeat">E-E-A-T</button>
+          </div>
+        </div>
+        <div class="glossary-table-wrap">
+          <table class="glossary-table">
+            <thead>
+              <tr>
+                <th>Категория</th>
+                <th>Как пишут часто (брак)</th>
+                <th>Как правим (стандарт)</th>
+                <th>Почему критично</th>
+              </tr>
+            </thead>
+            <tbody id="glossary-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: PROFILE & 30-DAY PLAN -->
+    <section id="tab-profile" class="tab-panel" role="tabpanel">
+      <div class="section-head">
+        <div>
+          <h2>Опыт, подтверждённые кейсы и план на первые 30 дней</h2>
+          <p>Иду на роль лично (полная занятость, удалённо 5/2, без подмены работы агентством). Ниже — живые материалы и честная позиция по медицинской экспертизе.</p>
+        </div>
+      </div>
+
+      <div class="profile-grid">
+        <div class="card profile-main">
+          <div class="card-kicker">Ярослав Цюк · Кандидат на роль AI-редактора</div>
+          <h3>Соберу предсказуемый контент-конвейер под стек Пиксель Плюс</h3>
+          <p>
+            Системно работаю с текстами, SEO-структурой и AI-пайплайнами: сам выстраиваю брифы,
+            промпт-библиотеки, редакционные чек-листы и правила анти-нейрослопа.
+            Помимо редакторского опыта, сам веду личный проект и витрину SyNNdicate (25+ экспертных статей и 16 практических гайдов),
+            а в 2026 году стал лауреатом Премии креативных индустрий Ленинградской области в номинации «Креативный продукт».
+          </p>
+
+          <div class="honest-callout">
+            <strong>Честно о медицине:</strong>
+            я не врач и не буду выдумывать клинические факты, показания или дозировки «из головы».
+            Моя сильная сторона в YMYL — дисциплина фактчека: каждый спорный тезис фиксируется со ссылкой на клинические рекомендации Минздрава РФ
+            или уходит профильному врачу-рецензенту коротким чек-листом на 60 секунд <em>до</em> публикации.
+          </div>
+
+          <div class="links-grid">
+            <a class="case-link" href="https://synndicate.ru/blog/" target="_blank" rel="noopener noreferrer">
+              <div class="case-link-tag">Экспертные статьи</div>
+              <div class="case-link-title">Блог SyNNdicate (25+ материалов)</div>
+              <div class="case-link-desc">Живая подача без канцелярита и воды, чёткая структура под SEO и дочитывания.</div>
+            </a>
+            <a class="case-link" href="https://synndicate.ru/guides" target="_blank" rel="noopener noreferrer">
+              <div class="case-link-tag">Системные лонгриды</div>
+              <div class="case-link-title">Библиотека из 16 практических гайдов</div>
+              <div class="case-link-desc">Пошаговые инструкции с таблицами, чек-листами и понятным интентом.</div>
+            </a>
+            <a class="case-link" href="https://dzen.ru/a/XbTd3tTwegCvZ3-o" target="_blank" rel="noopener noreferrer">
+              <div class="case-link-tag">Органика · 107 тыс.</div>
+              <div class="case-link-title">Статья на Дзене (107K дочитываний)</div>
+              <div class="case-link-desc">Пример текста, который держит внимание живого читателя без кликбейтного мусора.</div>
+            </a>
+            <a class="case-link" href="https://synndicate.ru/keisy/chernye-kamni/" target="_blank" rel="noopener noreferrer">
+              <div class="case-link-tag">Архитектура · Концепт</div>
+              <div class="case-link-title">Кейс-концепт: структура сайта на 146 страниц</div>
+              <div class="case-link-desc">Инициативный концепт: 3 языка, SEO-каркас и AI-ассистент под большой каталог.</div>
+            </a>
+            <a class="case-link" href="https://dengel88.github.io/syndicate-labs/med-ai-smm/" target="_blank" rel="noopener noreferrer">
+              <div class="case-link-tag">MedTech-прототип</div>
+              <div class="case-link-title">MedEdu AI-SMM &amp; Video OS</div>
+              <div class="case-link-desc">Предыдущий стенд для образовательной медплатформы: адаптер 1→4 и фактчек-карта.</div>
+            </a>
+            <a class="case-link" href="https://dzen.ru/video/watch/5d94fcfaddfef600ac83cf59" target="_blank" rel="noopener noreferrer">
+              <div class="case-link-tag">Органика · 308 тыс.</div>
+              <div class="case-link-title">Ролик на Дзене (308K просмотров)</div>
+              <div class="case-link-desc">Работа с удержанием и понятным языком — помогает и в коммерческих лендингах.</div>
+            </a>
+          </div>
+        </div>
+
+        <aside class="card roadmap-card">
+          <div class="card-kicker">Онбординг и первые результаты</div>
+          <h3>План на 30 дней в Пиксель Плюс</h3>
+          <div class="roadmap-list" id="roadmap-list"></div>
+
+          <div class="contact-box">
+            <div class="contact-box-title">Условия и контакты</div>
+            <ul class="contact-list">
+              <li><strong>Формат:</strong> удалённо, 5/2, полная занятость</li>
+              <li><strong>Оформление:</strong> любой формат (есть ИП на НПД)</li>
+              <li><strong>Почта:</strong> <a href="mailto:dengel88@gmail.com">dengel88@gmail.com</a></li>
+              <li><strong>Телефон / TG:</strong> <a href="tel:+79045566828">+7 904 556-68-28</a></li>
+            </ul>
+            <p class="contact-note">Готов выполнить короткое тестовое задание (1 коммерческая страница или карточка + 1 редакторский разбор вашего текста) или созвониться на 15 минут.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>MedSEO Editorial OS — демонстрационный стенд Ярослава Цюка под вакансию «AI-редактор медицинского контента» в Пиксель Плюс.</div>
+      <div>Все клинические примеры на стенде являются учебными макетами; реальные медицинские факты проверяются с профильным врачом.</div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
