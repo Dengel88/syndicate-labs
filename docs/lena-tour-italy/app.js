@@ -237,9 +237,13 @@
     state.currentRoute = route;
 
     // Fatigue index
-    const paceFactor = state.pace === "max" ? 20 : state.pace === "balanced" ? 8 : -8;
+    const paceFactor = state.pace === "max" ? 28 : state.pace === "balanced" ? 8 : -8;
     const nightsGap = Math.max(0, route.minComfortDays - state.days);
-    const fatigueScore = Math.max(12, Math.min(98, 28 + nightsGap * 16 + paceFactor + (state.sea > 40 ? -6 : 4)));
+    const shortSprintPenalty = state.pace === "max" && state.days <= 7 ? 14 : 0;
+    const fatigueScore = Math.max(
+      12,
+      Math.min(98, 28 + nightsGap * 16 + paceFactor + shortSprintPenalty + (state.sea > 40 ? -6 : 4))
+    );
 
     let fCls = "ok";
     let fColor = "#0f766e";
@@ -692,8 +696,12 @@
     const targetCountry = rec ? rec.meta.label : cMeta.label;
     const routeLine = rec && rec.pivoted ? `Авто-замена с Италии → ${rec.meta.label}` : state.brief.routeLabel || state.currentRoute.name;
     const visaLine = state.brief.visaLabel || D.visaProfiles[state.visaStatus].label;
-    const budgetVal = document.getElementById("f-budget")?.value || state.brief.budget || "250 000";
-    const monthVal = document.getElementById("f-month")?.value || state.brief.month || "Сентябрь 2027";
+    const budgetVal = rec && rec.budget
+      ? formatRub(rec.budget).replace(" ₽", "")
+      : document.getElementById("f-budget")?.value || state.brief.budget || "250 000";
+    const monthVal = rec && rec.month
+      ? rec.month
+      : document.getElementById("f-month")?.value || state.brief.month || "Сентябрь 2027";
     const nameVal = document.getElementById("f-name")?.value.trim() || "Клиент (демо)";
     const chVal = document.getElementById("f-channel")?.value || "telegram";
 
